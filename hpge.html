@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an HPGe Detector Works</title>
+<meta name="description" content="An 11-step animated walkthrough explaining how a High-Purity Germanium (HPGe) gamma-ray detector works, in English and French.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How an HPGe Detector Works — Animated Guide">
+<meta property="og:description" content="An 11-step animated walkthrough of High-Purity Germanium (HPGe) gamma spectrometry: liquid nitrogen cooling, lead shielding, electron-hole pairs, pulses, and spectra (EN / FR).">
+<meta property="og:url" content="https://luttegu.github.io/radioactivity-animated-course/hpge.html">
+<meta property="og:image" content="https://luttegu.github.io/radioactivity-animated-course/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How an HPGe Detector Works — Animated Guide">
+<meta name="twitter:description" content="11-step animated guide to High-Purity Germanium (HPGe) gamma-ray detectors (EN / FR).">
+<meta name="twitter:image" content="https://luttegu.github.io/radioactivity-animated-course/og-image.jpg">
+<meta name="claude:search" content="Explication animée en onze étapes, en français ou en anglais (bouton FR / EN), d'un détecteur de rayons gamma au germanium de haute pureté (HPGe), pour un public non scientifique. On avance avec le bouton Suivant : noyau qui émet un rayon gamma, schéma légendé de l'appareil, pureté du cristal, froid de l'azote liquide, blindage en plomb, électrons et trous, impulsions, tri par hauteur et spectre avec ses pics. Page bleu nuit à grand texte, rayons ambre et froid bleu glacier. Aussi appelée spectrométrie gamma ou détecteur germanium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{/* plan : une colonne étroite pour un téléphone tenu en main : titre, scène animée, gros boutons, grand texte.
+  Un seul thème sombre, par choix : un laboratoire froid, la nuit. L'ambre désigne les rayons gamma, le bleu glacier le froid et le signal. */
+  --night:#0c1a29;--panel:#13283b;--line:#2f4c66;--text:#eef5fa;--muted:#a9bccb;--ice:#7fd0f5;--ray:#ffb648;--charge:#f4fdff;--copper:#cf8a55;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:400 19px/1.5 var(--body)}
+main{max-width:520px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+header p{margin:0}
+header .lang{display:flex}
+header .lang button{min-height:36px;padding:0 12px;font-size:14px;border-width:1.5px;border-radius:9px 0 0 9px;color:var(--muted)}
+header .lang button+button{border-radius:0 9px 9px 0;border-left:0}
+header .lang button[aria-pressed="true"]{background:var(--ice);border-color:var(--ice);color:var(--night)}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{margin:0;font:700 27px/1.15 var(--display);text-wrap:balance;min-height:2.3em;display:flex;align-items:flex-end}
+</style>
+<header>
+  <p id="brand">Détecteur HPGe</p>
+  <div class="lang" role="group" aria-label="Langue / Language"><button id="fr" type="button" aria-pressed="true">FR</button><button id="en" type="button" aria-pressed="false">EN</button></div>
+  <p id="count">Étape 1 sur 11</p>
+</header>
+<h1 id="ttl">Les rayons gamma : une lumière invisible</h1>
+
+<style>
+canvas{display:block;width:100%;aspect-ratio:360/380;border-radius:14px}
+</style>
+<canvas id="stage" width="720" height="760" role="img" aria-label="Dessin animé d'un détecteur au germanium : un réservoir d'azote liquide à gauche, un cristal de germanium au centre, un échantillon à droite, et un écran en dessous.">Le dessin animé du détecteur s'affiche ici.</canvas>
+
+<style>
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+button{font:700 18px/1 var(--body);min-height:54px;padding:0 14px;border-radius:12px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--text)}
+#next{background:var(--ray);border-color:var(--ray);color:var(--night)}
+#back:disabled{opacity:.35;cursor:default}
+#dots{display:flex;gap:5px;margin:0;padding:0;list-style:none}
+#dots li{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#dots li.on{background:var(--ray)}
+</style>
+<nav aria-label="Étapes">
+  <button id="back" type="button" disabled>Retour</button>
+  <ol id="dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+  <button id="next" type="button">Suivant</button>
+</nav>
+
+<style>
+#cap{margin:0;min-height:10em;max-width:34em}
+#auto{align-self:flex-start;font-weight:400;font-size:16px;min-height:44px;color:var(--muted)}
+</style>
+<p id="cap" aria-live="polite">La lumière que nous voyons n’est qu’une petite partie d’une grande famille, qui va des ondes radio aux rayons X. Les rayons gamma en sont les membres les plus énergiques. Nos yeux ne les voient pas, mais il en sort un peu de partout : du sol, des aliments, et même de notre corps.</p>
+<button id="auto" type="button" aria-pressed="false">Lecture automatique</button>
+<a id="backCourse" href="./" style="color:var(--ice);font-size:15px;text-decoration:none;align-self:flex-start">← Radioactivity course</a>
+
+</main>
+<script>
+const C=document.getElementById('stage'),x=C.getContext('2d'),W=360,H=380;
+const cs=getComputedStyle(document.documentElement),K={};
+for(const n of['night','panel','line','text','muted','ice','ray','charge','copper'])K[n]=cs.getPropertyValue('--'+n).trim();
+const FONT='"Atkinson Hyperlegible",Verdana,sans-serif',STEEL='#5b7890',WARM='#ff9a7a',TAU=Math.PI*2;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+const nz=(k,t,r)=>{const f=Math.floor(t*r),fr=t*r-f;return lerp(hash(k*7.3+f*13.7),hash(k*7.3+(f+1)*13.7),fr)};
+let EN=false;const L=(f,e)=>EN?e:f;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,EN?',':' ');
+
+/* ---------- outils de dessin ---------- */
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function txt(s,a,b,o={}){if(o.a!=null&&o.a<=0)return;x.save();if(o.a!=null)x.globalAlpha=o.a;x.font=`${o.w||700} ${o.s||14}px ${FONT}`;x.textAlign=o.al||'center';x.fillStyle=o.c||K.text;x.fillText(s,a,b);x.restore()}
+function dot(a,b,r,c,al=1){if(al<=0)return;x.save();x.globalAlpha=al;x.fillStyle=c;x.shadowColor=c;x.shadowBlur=8;x.beginPath();x.arc(a,b,r,0,TAU);x.fill();x.restore()}
+function ring(a,b,r,c,al=1){if(al<=0)return;x.save();x.globalAlpha=al;x.strokeStyle=c;x.lineWidth=1.6;x.beginPath();x.arc(a,b,r,0,TAU);x.stroke();x.restore()}
+function dashed(a,b,c,d){x.save();x.setLineDash([4,5]);x.strokeStyle=K.muted;x.globalAlpha=.6;x.lineWidth=1.2;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.restore()}
+function tag(al,ax,ay,bx,by){if(al<=0)return;x.save();x.globalAlpha=al;x.strokeStyle=K.text;x.lineWidth=1.3;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();x.fillStyle=K.text;x.beginPath();x.arc(ax,ay,3,0,TAU);x.fill();x.restore()}
+/* un rayon gamma : une courte ondulation qui va de A à B ; p = avancée de sa tête (0..1) ; il est absorbé en B */
+function packet(ax,ay,bx,by,p,o={}){
+  if(p<=0)return;
+  const dx=bx-ax,dy=by-ay,D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,L=o.len||30,A=o.amp||4,hd=Math.min(p*D,D),tl=Math.max(0,p*D-L);
+  if(tl>=hd)return;
+  x.save();x.globalAlpha=o.al==null?1:o.al;x.strokeStyle=K.ray;x.lineWidth=o.lw||2.2;x.lineCap='round';x.shadowColor=K.ray;x.shadowBlur=8;x.beginPath();
+  for(let s=tl;s<=hd;s+=1.5){const e=Math.sin(Math.PI*cl((s-(p*D-L))/L)),f=A*e*Math.sin(s*.75),X=ax+ux*s-uy*f,Y=ay+uy*s+ux*f;s===tl?x.moveTo(X,Y):x.lineTo(X,Y)}
+  x.stroke();x.restore();
+}
+/* un rayon part de l'échantillon et s'arrête dans le cristal, avec un éclat */
+function shot(u,strong,ty=106){
+  packet(300,110,228,ty,u/.5,strong?{lw:3.2,amp:6}:{lw:1.8,amp:3.5});
+  if(u>.5&&u<.85){const q=(u-.5)/.35;dot(228,ty,4+(strong?12:7)*q,K.ray,1-q)}
+}
+function panel(a=16,b=205,w=328,h=161){rr(a,b,w,h,12);x.fillStyle=K.panel;x.fill();x.strokeStyle=K.line;x.lineWidth=1.5;x.stroke()}
+function trace(x0,n,y,a,c,t){x.save();x.strokeStyle=c;x.lineWidth=2;x.lineJoin='round';x.beginPath();for(let k=0;k<=n;k++){const Y=y+a*(nz(k,t,7)*2-1);k?x.lineTo(x0+k*4,Y):x.moveTo(x0,Y)}x.stroke();x.restore()}
+
+/* l'appareil. on : parties éclairées, s = échantillon, c = cristal, d = réservoir d'azote ; o.lead : blindage ; o.wire : fil vers l'écran */
+const LEADR=[[166,44,184,10],[166,158,184,10],[166,44,10,124],[340,44,10,124]];
+function rig(on,t,o={}){
+  const A=k=>{x.globalAlpha=on.includes(k)?1:.33};
+  x.save();
+  A('d');
+  rr(14,48,86,122,14);x.fillStyle='#1d3448';x.fill();
+  x.save();rr(14,48,86,122,14);x.clip();x.fillStyle='#a9def6';x.beginPath();x.moveTo(14,84);
+  for(let a=14;a<=100;a+=4)x.lineTo(a,84+Math.sin(a*.18+t*2)*1.6);
+  x.lineTo(100,170);x.lineTo(14,170);x.closePath();x.fill();x.restore();
+  rr(14,48,86,122,14);x.strokeStyle=STEEL;x.lineWidth=2;x.stroke();
+  rr(34,39,46,11,4);x.fillStyle=STEEL;x.fill();
+  A('c');
+  rr(176,62,86,88,10);x.fillStyle='#16293b';x.fill();x.strokeStyle=STEEL;x.lineWidth=2;x.stroke();
+  if(o.lead){x.globalAlpha=o.lead;x.fillStyle='#4a5868';for(const r of LEADR)x.fillRect(r[0],r[1],r[2],r[3]);x.strokeStyle='#7a8c9f';x.lineWidth=1;x.strokeRect(166.5,44.5,183,123);x.strokeRect(176.5,54.5,163,103)}
+  A('d');
+  x.fillStyle='#24405a';x.fillRect(101,95,75,22);x.fillStyle=K.copper;x.fillRect(99,102,90,8);
+  A('c');
+  const g=x.createLinearGradient(188,74,252,138);g.addColorStop(0,'#eef5fa');g.addColorStop(1,'#8eabc2');
+  x.save();if(on==='c'){x.shadowColor=K.ice;x.shadowBlur=16+7*Math.sin(t*2.2)}
+  rr(188,74,64,64,8);x.fillStyle=g;x.fill();x.restore();
+  A('s');
+  rr(298,88,36,44,6);x.fillStyle='#16293b';x.fill();
+  x.save();rr(298,88,36,44,6);x.clip();x.fillStyle='#a07850';x.fillRect(298,106,36,26);x.restore();
+  rr(298,88,36,44,6);x.strokeStyle=STEEL;x.lineWidth=2;x.stroke();
+  rr(295,80,42,9,3);x.fillStyle=STEEL;x.fill();
+  if(o.wire){x.globalAlpha=1;x.strokeStyle=STEEL;x.lineWidth=2.5;x.beginPath();x.moveTo(220,150);x.lineTo(220,o.wire===true?205:o.wire);x.stroke()}
+  x.restore();
+}
+/* le cristal vu de près, avec ses deux électrodes */
+function zoom(sign){
+  const g=x.createLinearGradient(64,238,296,338);g.addColorStop(0,'#587892');g.addColorStop(1,'#39556d');
+  rr(64,238,232,100,10);x.fillStyle=g;x.fill();
+  x.save();x.globalAlpha=sign?1:.4;x.fillStyle=K.copper;x.fillRect(54,238,7,100);x.fillRect(299,238,7,100);x.restore();
+  if(sign){txt('+',38,296,{s:22});txt('−',324,296,{s:22})}
+}
+/* trajet de l'électron rapide dans le cristal, et les paires électron-trou semées le long */
+const PATH=[[250,262],[212,304],[170,268],[128,306],[100,284]];
+const SEG=PATH.slice(1).map((p,k)=>Math.hypot(p[0]-PATH[k][0],p[1]-PATH[k][1])),PLEN=SEG.reduce((a,b)=>a+b,0),NP=18;
+function along(f){let d=f*PLEN;for(let k=0;k<SEG.length;k++){if(d<=SEG[k]||k===SEG.length-1){const q=cl(d/SEG[k]);return[lerp(PATH[k][0],PATH[k+1][0],q),lerp(PATH[k][1],PATH[k+1][1],q)]}d-=SEG[k]}}
+
+/* ---------- les onze scènes ---------- */
+function s1(t){
+  rig('s',t);txt(L('échantillon','sample'),316,68);
+  [3.14,2.45,3.85,1.75,4.6,.5,5.6].forEach((a,j)=>{const p=(t*.42+j*.37)%1;packet(316,110,316+Math.cos(a)*92,110+Math.sin(a)*92,p*1.2,{al:1-p*.75})});
+  panel();
+  txt(L('La famille de la lumière','The family of light'),32,230,{al:'left',c:K.muted,s:13,w:400});
+  const a=.0093,k0=.06;
+  for(const[lo,hi,c,lw]of[[34,252,K.muted,1.8],[252,326,K.ray,2.8]]){
+    x.beginPath();for(let X=lo;X<=hi;X++){const Y=270+15*Math.sin(k0/a*(Math.exp(a*(X-34))-1)-t*5);X===lo?x.moveTo(X,Y):x.lineTo(X,Y)}
+    x.strokeStyle=c;x.lineWidth=lw;x.lineJoin='round';x.stroke();
+  }
+  const g=x.createLinearGradient(112,0,152,0);['#e5484d','#f5a524','#f2d53c','#46a758','#3e63dd','#8e4ec6'].forEach((c,j)=>g.addColorStop(j/5,c));
+  rr(112,297,40,5,2.5);x.fillStyle=g;x.fill();
+  txt('radio',54,322,{c:K.muted,w:400});txt('visible',132,322,{c:K.muted,w:400});txt(L('rayons X','X-rays'),202,322,{c:K.muted,w:400});txt(L('rayons gamma','gamma rays'),288,322,{c:K.ray});
+  txt(L('plus d’énergie →','more energy →'),328,351,{al:'right',c:K.muted,s:13,w:400});
+}
+const NUC=[[0,0]];for(let k=0;k<6;k++)NUC.push([13*Math.cos(k*TAU/6),13*Math.sin(k*TAU/6)]);for(let k=0;k<12;k++)NUC.push([25.5*Math.cos((k+.5)*TAU/12),25.5*Math.sin((k+.5)*TAU/12)]);
+function s2(t){
+  const c=t%7,hot=c<2.6,j=hot?2.4:.2,cx=110,cy=112;
+  txt(L('le noyau, au cœur de l’atome','the nucleus, at the heart of the atom'),16,26,{al:'left',c:K.muted,s:13,w:400});
+  if(hot){const g=x.createRadialGradient(cx,cy,10,cx,cy,64);g.addColorStop(0,`rgba(255,182,72,${.35+.15*Math.sin(t*9)})`);g.addColorStop(1,'rgba(255,182,72,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,64,0,TAU);x.fill()}
+  NUC.forEach(([a,b],k)=>{x.beginPath();x.arc(cx+a+j*Math.sin(t*17+k*2.3),cy+b+j*Math.cos(t*15+k*1.7),7.2,0,TAU);x.fillStyle=k%2?'#f08a7a':'#9fb6c9';x.fill();x.strokeStyle=K.night;x.lineWidth=1;x.stroke()});
+  txt(hot?L('noyau agité : trop d’énergie','restless: too much energy'):L('noyau apaisé','calm nucleus'),cx,176,{c:hot?K.ray:K.ice});
+  packet(150,106,356,72,(c-2.6)/1.1,{lw:3.2,amp:7,len:46});
+  txt(L('rayon gamma','gamma ray'),266,56,{c:K.ray,a:cl((c-2.6)/.3)*(1-cl((c-4.6)/.6))});
+  panel();
+  txt(L('Chaque sorte d’atome a sa signature','Each kind of atom has its signature'),32,229,{al:'left',c:K.muted,s:13,w:400});
+  [[L('Césium-137','Caesium-137'),'662 keV',.5],['Cobalt-60',L('1173 et 1332 keV','1173 and 1332 keV'),.85],['Potassium-40','1461 keV',1.05]].forEach(([n,e,k],r)=>{
+    const y=260+r*34;txt(n,32,y,{al:'left'});txt(e,328,y,{al:'right',w:400});
+    x.beginPath();for(let X=134;X<=196;X++){const Y=y-5+5*Math.sin(X*k-t*6);X===134?x.moveTo(X,Y):x.lineTo(X,Y)}x.strokeStyle=K.ray;x.lineWidth=2;x.stroke();
+  });
+}
+function s3(t){
+  rig('scd',t,{lead:1,wire:262});
+  panel(130,262,120,78);
+  const sw=130+((t%2.4)/1.6)*120;x.save();x.strokeStyle=K.charge;x.lineWidth=2;x.lineJoin='round';x.beginPath();
+  for(let X=142;X<=Math.min(238,sw);X++){const Y=324-40*pf(X-170);X===142?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();x.restore();
+  const L=k=>cl((t-.5-k*1.3)/.5);let a;
+  a=L(0);tag(a,57,150,57,186);txt(L('azote liquide','liquid nitrogen'),16,203,{al:'left',a});txt('−196 °C',16,221,{al:'left',a,c:K.ice});
+  a=L(1);tag(a,140,100,118,32);txt(L('tige de cuivre','copper rod'),104,24,{a});
+  a=L(2);tag(a,196,130,74,246);txt(L('cristal de','germanium'),20,262,{al:'left',a});txt(L('germanium','crystal'),20,280,{al:'left',a});
+  a=L(3);tag(a,316,126,316,188);txt(L('échantillon','sample'),352,204,{al:'right',a});
+  a=L(4);tag(a,290,49,272,32);txt(L('blindage en plomb','lead shield'),268,24,{a});
+  a=L(5);tag(a,250,300,262,300);txt(L('électronique','electronics'),352,296,{al:'right',a});txt(L('et écran','and screen'),352,314,{al:'right',a});
+}
+function lattice(y0,imp){
+  x.strokeStyle='rgba(127,208,245,.22)';x.lineWidth=1.2;x.beginPath();
+  for(let r=0;r<4;r++){x.moveTo(36,y0+r*24);x.lineTo(324,y0+r*24)}for(let c=0;c<13;c++){x.moveTo(36+c*24,y0);x.lineTo(36+c*24,y0+72)}x.stroke();
+  for(let r=0;r<4;r++)for(let c=0;c<13;c++){const im=imp.some(p=>p[0]===c&&p[1]===r);x.beginPath();x.arc(36+c*24,y0+r*24,im?6.8:5.6,0,TAU);x.fillStyle=im?'#ff7a6b':'#8eabc2';x.fill()}
+}
+function s4(t){
+  const IMP=[[4,1],[8,2],[11,3]],T=5.4;
+  txt(L('Cristal ordinaire','Ordinary crystal'),16,28,{al:'left'});txt(L('électrons piégés','electrons trapped'),344,28,{al:'right',c:WARM,s:13});
+  panel(16,40,328,104);lattice(56,IMP);
+  IMP.forEach(([c,r],j)=>{
+    const u=(t+j*1.9)%T,tx=36+c*24,ty=56+r*24,ly=ty-12,ts=(tx-8-14)/75;
+    if(u<ts)dot(14+u*75,ly,3.4,K.charge,cl(u/.2));
+    else{const q=cl((u-ts)/.3),f=1-cl((u-ts-.5)/.6);dot(tx-8,lerp(ly,ty-5,q),3.4,K.charge,f);ring(tx,ty,8+10*cl((u-ts-.3)/.6),WARM,cl((u-ts-.3)/.1)*f)}
+  });
+  txt(L('Germanium ultra-pur','Ultra-pure germanium'),16,208,{al:'left'});txt(L('électrons libres','electrons free'),344,208,{al:'right',c:K.ice,s:13});
+  panel(16,220,328,104);lattice(236,[]);
+  for(let j=0;j<3;j++){const u=(t+j*1.7)%T,X=14+u*75;if(X<348)dot(X,248+j*24,3.4,K.charge,cl(u/.2)*cl((346-X)/14))}
+  txt(L('moins d’un atome étranger sur mille milliards','fewer than one foreign atom in a trillion'),180,350,{c:K.ice,s:13});
+}
+function s5(t){
+  rig('dc',t,{lead:.3});
+  txt(L('azote','liquid'),57,116,{c:K.night,s:13});txt(L('liquide','nitrogen'),57,132,{c:K.night,s:13});txt('−196 °C',57,155,{c:K.night,s:15});
+  for(let j=0;j<6;j++){const p=(t*.3+j/6)%1;x.save();x.globalAlpha=.45*(1-p);x.fillStyle='#d6effa';x.beginPath();x.arc(57+Math.sin(j*2.1+p*4)*12,38-p*26,5+p*6,0,TAU);x.fill();x.restore()}
+  for(let j=0;j<4;j++){const p=(t*.45+j/4)%1;dot(lerp(102,186,p),106,3,K.ice,Math.sin(Math.PI*p))}
+  panel();
+  const k=ease(cl((t%10-1)/4.5)),v=Math.round(lerp(20,-196,k)),col=k>.9?K.ice:WARM;
+  rr(34,222,12,116,6);x.fillStyle='#0f2233';x.fill();x.strokeStyle=K.line;x.lineWidth=1.5;x.stroke();
+  x.fillStyle=col;x.fillRect(37,lerp(232,326,k),6,340-lerp(232,326,k));x.beginPath();x.arc(40,344,9,0,TAU);x.fill();
+  txt((v>0?'+':'−')+Math.abs(v)+' °C',66,246,{al:'left',s:22,c:col});
+  txt(L('agitation dans le cristal','restlessness in the crystal'),66,274,{al:'left',c:K.muted,s:13,w:400});
+  trace(66,65,308,lerp(18,.6,k),col,t);
+  txt(k>.97?L('silence : prêt à mesurer','quiet: ready to measure'):L('trop de bruit pour mesurer','too noisy to measure'),66,352,{al:'left',s:13,c:col});
+}
+function s6(t){
+  rig('scd',t,{lead:1});
+  txt(L('rayons venus de la pièce','rays from the room'),16,24,{al:'left',c:K.ray,s:13});txt(L('plomb','lead'),346,186,{al:'right',c:K.muted,s:13});
+  [[196,0,204,45],[258,0,250,45],[318,0,308,45]].forEach(([a,b,c,d],j)=>{const p=((t*.5+j*.31)%1)*1.9;packet(a,b,c,d,p,{len:22});if(p>1&&p<1.6)dot(c,d,3+7*(p-1)/.6,'#b9c6d2',1-(p-1)/.6)});
+  shot((t*.6)%1,true);
+  panel();
+  txt(L('sans blindage','without shield'),100,229,{c:WARM});txt(L('avec blindage','with shield'),260,229,{c:K.ice});
+  for(let b=0;b<24;b++){
+    const pk=b===14?1:(b===13||b===15)?.22:0,hl=40+12*nz(b,t,2)+12*pk,hr=4+4*nz(b+40,t,2)+60*pk;
+    x.fillStyle=WARM;x.fillRect(32+b*5.67,338-hl,4.6,hl);x.fillStyle=K.ice;x.fillRect(192+b*5.67,338-hr,4.6,hr);
+  }
+  x.fillStyle=K.line;x.fillRect(30,338,140,1.5);x.fillRect(190,338,140,1.5);
+  txt(L('le pic est noyé','the peak is drowned'),100,358,{c:K.muted,s:13,w:400});txt(L('le pic ressort','the peak stands out'),260,358,{c:K.muted,s:13,w:400});
+}
+function s7(t){
+  rig('scd',t,{lead:.45});
+  const u=t%7,pr=cl((u-1)/1.8);
+  shot(u,true);
+  panel();dashed(188,138,64,238);dashed(252,138,296,238);
+  txt(L('Dans le cristal, vu de très près','Inside the crystal, seen very close up'),180,227,{c:K.muted,s:13,w:400});
+  zoom(false);
+  packet(344,256,PATH[0][0],PATH[0][1],(u-.3)/.5,{lw:3.4,amp:7});
+  if(u>.8&&u<1.15){const q=(u-.8)/.35;dot(PATH[0][0],PATH[0][1],5+15*q,K.ray,1-q)}
+  for(let j=0;j<NP;j++){const f=(j+.5)/NP;if(pr>f){const[a,b]=along(f),al=cl((pr-f)*NP);dot(a-4,b-3,3,K.charge,al);ring(a+4,b+3,3.2,K.charge,al)}}
+  if(u>1&&pr<1){const[a,b]=along(pr);dot(a,b,4.5,K.ray)}
+  txt(L('électrons libérés : ','electrons freed: ')+(pr>=1?L('environ ','about '):'')+fmt(Math.round(220*pr)*1000),180,358,{c:pr>=1?K.ice:K.text});
+}
+function s8(t){
+  rig('scd',t,{lead:.45});
+  const u=t%7;
+  shot(u,true);
+  panel();dashed(188,138,64,238);dashed(252,138,296,238);
+  txt(L('Haute tension : plusieurs milliers de volts','High voltage: several thousand volts'),180,227,{s:13});
+  zoom(true);
+  if(u>3&&u<4.8){x.save();x.globalAlpha=.75*Math.sin(Math.PI*(u-3)/1.8);x.fillStyle=K.charge;x.shadowColor=K.charge;x.shadowBlur=12;x.fillRect(54,238,7,100);x.fillRect(299,238,7,100);x.restore()}
+  for(let j=0;j<NP;j++){
+    const[a,b]=along((j+.5)/NP),q=ease(cl((u-1-j*.03)/2.4)),al=cl((u-.4)/.3)*(1-cl((q-.92)/.08));
+    dot(lerp(a-4,67,q),b-3,3,K.charge,al);ring(lerp(a+4,293,q),b+3,3.2,K.charge,al);
+  }
+  dot(38,354,3,K.charge);txt(L('électrons vers le +','electrons go to +'),47,358,{al:'left',s:13,w:400});
+  ring(208,354,3.2,K.charge);txt(L('trous vers le −','holes go to −'),217,358,{al:'left',s:13,w:400});
+}
+const pf=s=>s<0?0:s<6?s/6:Math.exp(-(s-6)/24);
+function amp(){x.fillStyle=STEEL;x.beginPath();x.moveTo(211,174);x.lineTo(229,174);x.lineTo(220,192);x.closePath();x.fill();txt(L('amplificateur','amplifier'),236,188,{al:'left',c:K.muted,s:12,w:400})}
+function gauge(X,h,c){x.save();x.strokeStyle=c;x.lineWidth=1.5;x.beginPath();x.moveTo(X,338);x.lineTo(X,338-h);x.moveTo(X-4,338);x.lineTo(X+4,338);x.moveTo(X-4,338-h);x.lineTo(X+4,338-h);x.stroke();x.restore()}
+function s9(t){
+  rig('scd',t,{lead:.45,wire:true});amp();
+  const c=t%7,strong=c>=3.5,u=c%3.5;
+  shot(u,strong);
+  if(u>.6&&u<.95)dot(220,lerp(150,205,(u-.6)/.35),4,K.charge);
+  panel();
+  txt(L('hauteur de l’impulsion = énergie du rayon','pulse height = energy of the ray'),180,227,{c:K.muted,s:13,w:400});
+  const q=cl((u-.95)/1.2),rev=strong?lerp(184,326,q):lerp(34,184,q);
+  x.fillStyle=K.line;x.fillRect(34,338,292,1.5);
+  x.save();x.strokeStyle=K.charge;x.lineWidth=2.6;x.lineJoin='round';x.shadowColor=K.ice;x.shadowBlur=8;x.beginPath();
+  for(let X=34;X<=rev;X++){const Y=338-30*pf(X-78)-88*pf(X-214);X===34?x.moveTo(X,Y):x.lineTo(X,Y)}
+  x.stroke();x.restore();
+  if(rev>120){gauge(66,30,K.muted);txt(L('rayon faible','weak ray'),104,358,{c:K.muted,s:13})}
+  if(rev>262){gauge(202,88,K.ray);txt(L('rayon fort','strong ray'),246,358,{c:K.ray,s:13})}
+}
+const EV=[2,5,2,0,5,3,2,5,1,5,2,6,5,2],TE=1.5;
+function s10(t){
+  rig('scd',t,{lead:.45,wire:true});amp();
+  const c=t%(EV.length*TE+3),e=Math.min(EV.length,Math.floor(c/TE)),u=c-e*TE,live=e<EV.length,b=EV[e],n=new Array(8).fill(0);
+  for(let k=0;k<e;k++)n[EV[k]]++;
+  if(live){shot(u,b>3);if(u>.45&&u<.7)dot(220,lerp(150,205,(u-.45)/.25),4,K.charge)}
+  panel();
+  x.fillStyle=K.line;x.fillRect(28,340,96,1.5);x.fillRect(146,341,180,1.5);
+  x.beginPath();x.moveTo(150,353);x.lineTo(322,353);x.lineTo(322,346);x.closePath();x.fillStyle=K.line;x.fill();
+  txt(L('impulsion','pulse'),76,362,{c:K.muted,s:13,w:400});txt(L('petite','small'),150,366,{al:'left',c:K.muted,s:13,w:400});txt(L('grande','tall'),322,366,{al:'right',c:K.muted,s:13,w:400});
+  txt(L('une colonne par hauteur','one column per height'),236,227,{c:K.muted,s:13,w:400});
+  const col=k=>150+k*22;
+  if(live){
+    const h=16+b*12,rv=cl((u-.7)/.25),q=ease(cl((u-.95)/.45));
+    if(rv>0){x.save();x.strokeStyle=K.charge;x.lineWidth=2.4;x.lineJoin='round';x.beginPath();for(let X=30;X<=lerp(30,122,rv);X++){const Y=340-h*pf(X-50);X===30?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();x.restore()}
+    if(q>=1)n[b]++;
+    else if(u>.9){const X=lerp(56,col(b)+9,q),Y=lerp(340-h,340-(n[b]+1)*10+4.5,q)-34*Math.sin(Math.PI*q);x.save();x.fillStyle=K.charge;x.shadowColor=K.ice;x.shadowBlur=10;rr(X-9,Y-4.5,18,9,2);x.fill();x.restore()}
+  }
+  x.fillStyle=K.ice;for(let k=0;k<8;k++)for(let m=0;m<n[k];m++){rr(col(k),340-(m+1)*10,18,9,2);x.fill()}
+}
+let cnt=new Array(60).fill(0),tot=0;
+const g3=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
+function ev(){const r=Math.random(),b=Math.floor(r<.36?24.5+g3()*.55:r<.56?54.5+g3()*.6:60*Math.pow(Math.random(),1.8));if(b>=0&&b<60)cnt[b]++;tot++}
+function e11(){cnt=new Array(60).fill(0);tot=0;if(reduce)while(tot<2600)ev()}
+function s11(t,dt){
+  rig('scd',t,{lead:.45,wire:true});amp();
+  for(let j=0;j<3;j++)shot((t*1.1+j/3)%1,j===1,[92,106,122][j]);
+  dot(220,lerp(150,205,(t*2.2)%1),3.5,K.charge);
+  panel();
+  for(let n=Math.min(2600-tot,Math.round(220*dt));n>0;n--)ev();
+  const hh=b=>Math.min(100,cnt[b]/6);
+  x.fillStyle=K.ice;for(let b=0;b<60;b++){const h=hh(b);x.fillRect(40+b*4.73,330-h,3.9,h)}
+  x.fillStyle=K.line;x.fillRect(36,330,292,1.5);
+  if(hh(24)>30)txt(L('Césium-137','Caesium-137'),156,330-hh(24)-8);
+  if(hh(54)>20)txt('Potassium-40',336,330-hh(54)-8,{al:'right'});
+  txt('662 keV',156,345,{c:K.muted,s:12,w:400});txt('1461 keV',336,345,{al:'right',c:K.muted,s:12,w:400});
+  txt(L('énergie des rayons →','energy of the rays →'),32,362,{al:'left',c:K.muted,s:13,w:400});
+  txt(fmt(tot)+L(' rayons comptés',' rays counted'),328,362,{al:'right',c:K.muted,s:13,w:400});
+}
+
+/* ---------- le texte de chaque étape ---------- */
+const S=[
+ {d:s1,he:"Gamma rays: light we cannot see",pe:"The light we see is only a small part of a large family that runs from radio waves to X-rays. Gamma rays are its most energetic members. Our eyes cannot see them, yet a few come from almost everywhere: from the soil, from food, even from our own bodies.",still:1.1,dur:14,h:'Les rayons gamma : une lumière invisible',
+  p:'La lumière que nous voyons n’est qu’une petite partie d’une grande famille, qui va des ondes radio aux rayons X. Les rayons gamma en sont les membres les plus énergiques. Nos yeux ne les voient pas, mais il en sort un peu de partout : du sol, des aliments, et même de notre corps.'},
+ {d:s2,he:"Where do they come from?",pe:"At the heart of every atom is a nucleus. Some nuclei are unstable: they hold too much energy. To settle down, they throw some of it out as a gamma ray. The key point: each kind of atom always sends out the same energies, measured in keV. That is its signature.",still:3.3,dur:16,h:'D’où viennent-ils ?',
+  p:'Au cœur de chaque atome se trouve un noyau. Certains noyaux sont instables : ils ont trop d’énergie. Pour se calmer, ils en expulsent une partie sous la forme d’un rayon gamma. Point essentiel : chaque sorte d’atome émet toujours les mêmes énergies, que l’on mesure en keV. C’est sa signature.'},
+ {d:s3,he:"The detector at a glance",pe:"Here is the instrument. A germanium crystal is sealed in a vacuum inside a metal cap. A copper rod links it to a tank of liquid nitrogen, which keeps it cold. The sample to be measured sits close by, and everything is sheltered inside a lead shield. HPGe stands for High-Purity Germanium.",still:10,dur:17,h:'Le détecteur en un coup d’œil',
+  p:'Voici l’appareil. Un cristal de germanium est enfermé sous vide dans un capot. Une tige de cuivre le relie à un réservoir d’azote liquide, qui le refroidit. On pose l’échantillon à mesurer tout près, et le tout est abrité dans un blindage en plomb. HPGe signifie « germanium de haute pureté ».'},
+ {d:s4,he:"An extremely pure crystal",pe:"In a crystal, the atoms are lined up in perfect rows. In an ordinary crystal, a few foreign atoms (in red) trap electrons as they pass, and the signal is lost. The germanium in the detector is so pure that electrons cross it freely.",still:1.2,dur:16,h:'Un cristal d’une pureté extrême',
+  p:'Dans un cristal, les atomes sont rangés en lignes parfaites. Dans un cristal ordinaire, quelques atomes étrangers (en rouge) piègent les électrons au passage, et le signal se perd. Le germanium du détecteur est si pur que les électrons le traversent sans encombre.'},
+ {d:s5,he:"A cold of −196 °C",pe:"At room temperature, heat alone is enough to tear electrons away from the atoms of the crystal: it is restless all the time, and that noise would cover the signal. Liquid nitrogen cools it to nearly −196 °C. The crystal then falls quiet, ready to detect the faintest ray.",still:8,dur:15,h:'Un froid de −196 °C',
+  p:'À température ambiante, la chaleur suffit à arracher des électrons aux atomes du cristal : il s’agite en permanence, et ce bruit couvrirait le signal. L’azote liquide le refroidit à près de −196 °C. Le cristal devient alors silencieux, prêt à détecter le moindre rayon.'},
+ {d:s6,he:"A shelter made of lead",pe:"Walls, the ground and even the sky send out gamma rays too. To measure only the sample, the detector is surrounded by thick lead walls that stop these stray rays. Without the shield, the signal drowns in the background. With it, the signal stands out clearly.",still:1,dur:16,h:'Un abri en plomb',
+  p:'Les murs, le sol et même le ciel envoient eux aussi des rayons gamma. Pour ne mesurer que l’échantillon, on entoure le détecteur d’épaisses parois de plomb, qui arrêtent ces rayons parasites. Sans blindage, le signal se noie dans le bruit de fond. Avec, il ressort nettement.'},
+ {d:s7,he:"The gamma ray strikes the crystal",pe:"When a gamma ray stops in the crystal, it hands its energy to one electron. That electron races away and frees thousands of others along its path. Each freed electron (solid dot) leaves an empty place behind, called a hole (circle). A ray from caesium-137 frees about 220,000 electrons this way. The more energetic the ray, the more there are.",still:6,dur:16,h:'Le rayon gamma frappe le cristal',
+  p:'Quand un rayon gamma s’arrête dans le cristal, il donne son énergie à un électron. Celui-ci file à toute vitesse et en libère des milliers d’autres sur son chemin. Chaque électron libéré (point plein) laisse une place vide, appelée « trou » (cercle). Un rayon du césium-137 libère ainsi environ 220 000 électrons. Plus le rayon est énergique, plus il y en a.'},
+ {d:s8,he:"High voltage gathers the charges",pe:"A voltage of several thousand volts is applied across the crystal. It acts like a slope: electrons slide to the positive side, holes to the negative side. In less than a millionth of a second, all the charges are collected.",still:2.6,dur:16,h:'La haute tension rassemble les charges',
+  p:'Le cristal est soumis à une tension de plusieurs milliers de volts. Elle agit comme une pente : les électrons glissent vers le côté positif, les trous vers le côté négatif. En moins d’un millionième de seconde, toutes les charges sont recueillies.'},
+ {d:s9,he:"Each ray becomes a pulse",pe:"The collected charges form a tiny electrical signal, which an amplifier enlarges. A weak ray gives a small pulse, a strong ray a tall one. So the height of the pulse measures the energy of the ray, to within a few parts in a thousand.",still:6.9,dur:16,h:'Chaque rayon devient une impulsion',
+  p:'Les charges recueillies forment un minuscule signal électrique, qu’un amplificateur grossit. Un rayon faible donne une petite impulsion, un rayon fort une grande. La hauteur de l’impulsion mesure donc l’énergie du rayon, à quelques millièmes près.'},
+ {d:s10,he:"Pulses are sorted by height",pe:"The electronics measure the height of each pulse and add one brick to the matching column, the way you would sort coins by size. Pulse after pulse, the columns grow: we learn how many rays arrived with each energy.",still:EV.length*TE+1,dur:25,h:'On trie les impulsions par hauteur',
+  p:'L’électronique mesure la hauteur de chaque impulsion et ajoute une brique dans la colonne correspondante, comme on trierait des pièces de monnaie par taille. Impulsion après impulsion, les colonnes montent : on sait combien de rayons sont arrivés avec chaque énergie.'},
+ {d:s11,he:"The result: a fingerprint",pe:"After thousands of rays, we get this chart, called a spectrum. Each kind of radioactive atom draws sharp peaks in it, always at the same energies. Here we see potassium-40, which is natural and found in every banana, and caesium-137, which is man-made. Where the peaks sit tells us which atoms are in the sample. How tall they are tells us how much.",still:13,dur:22,enter:e11,h:'Le résultat : une empreinte digitale',
+  p:'Après des milliers de rayons, on obtient ce graphique, appelé spectre. Chaque sorte d’atome radioactif y dessine des pics fins, toujours aux mêmes énergies. Ici, le potassium-40, naturel et présent dans chaque banane, et le césium-137, d’origine artificielle. La position des pics dit quels atomes sont dans l’échantillon. Leur hauteur dit en quelle quantité.'}
+];
+
+/* ---------- mise en marche ---------- */
+let i=0,t0=performance.now(),last=t0,sc=2,auto=false;
+const $=id=>document.getElementById(id),dots=[...$('dots').children];
+function draw(now=performance.now()){
+  const t=reduce?S[i].still:(now-t0)/1000,dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  x.setTransform(sc,0,0,sc,0,0);x.clearRect(0,0,W,H);S[i].d(t,dt);
+}
+function go(n){
+  i=(n+S.length)%S.length;t0=last=performance.now();if(S[i].enter)S[i].enter();
+  dots.forEach((d,j)=>d.classList.toggle('on',j<=i));
+  $('back').disabled=i===0;words();
+}
+function words(){
+  $('ttl').textContent=EN?S[i].he:S[i].h;$('cap').textContent=EN?S[i].pe:S[i].p;
+  $('count').textContent=EN?`Step ${i+1} of ${S.length}`:`Étape ${i+1} sur ${S.length}`;
+  $('brand').textContent=L('Détecteur HPGe','HPGe detector');
+  $('back').textContent=L('Retour','Back');$('next').textContent=i===S.length-1?L('Revoir','Start again'):L('Suivant','Next');
+  $('auto').textContent=auto?L('Arrêter la lecture automatique','Stop autoplay'):L('Lecture automatique','Autoplay');
+  $('backCourse').textContent=L('← Cours Radioactivité','← Radioactivity course');
+  $('fr').setAttribute('aria-pressed',!EN);$('en').setAttribute('aria-pressed',EN);
+  document.documentElement.lang=EN?'en':'fr';
+  C.setAttribute('aria-label',L('Dessin animé d’un détecteur au germanium : réservoir d’azote liquide, cristal, échantillon et écran.','Animated drawing of a germanium detector: liquid nitrogen tank, crystal, sample and screen.'));
+  if(reduce)draw();
+}
+function setLang(en){EN=en;try{localStorage.setItem('hpge-lang',en?'en':'fr')}catch(e){}words()}
+$('fr').addEventListener('click',()=>setLang(false));$('en').addEventListener('click',()=>setLang(true));
+function loop(now){draw(now);if(auto&&(now-t0)/1000>S[i].dur)go(i+1);requestAnimationFrame(loop)}
+function fit(){const w=C.clientWidth||W,d=Math.min(window.devicePixelRatio||1,3);C.width=Math.round(w*d);C.height=Math.round(w*H/W*d);sc=C.width/W;draw()}
+$('next').addEventListener('click',()=>go(i+1));
+$('back').addEventListener('click',()=>{if(i>0)go(i-1)});
+$('auto').addEventListener('click',()=>{auto=!auto;$('auto').setAttribute('aria-pressed',auto);words()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft'&&i>0)go(i-1)});
+if(reduce)$('auto').hidden=true;
+new ResizeObserver(fit).observe(C);
+function start(d){EN=true;try{const v=localStorage.getItem('hpge-lang');if(v)EN=v==='en'}catch(e){}if(d&&typeof d.en==='boolean')EN=d.en;go(d&&Number.isInteger(d.i)&&d.i<S.length?d.i:0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());if(!reduce)requestAnimationFrame(loop)}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({i,en:EN}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+</script>
+</body>
+</html>

@@ -60,6 +60,9 @@ button{font:inherit;color:inherit}
 .mark i:nth-child(5),.mark i:nth-child(7){background:var(--ink)} .mark i:nth-child(4),.mark i:nth-child(8){background:var(--beta)}
 .brand b{font:700 17px/1.1 var(--display);letter-spacing:-.01em}
 .brand span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{display:flex;align-items:center;gap:8px;flex:none}
+.hpge-link{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:500 13px/1 var(--mono);color:var(--ink);background:var(--surface);text-decoration:none;white-space:nowrap}
+.hpge-link:hover{border-color:var(--accent);color:var(--accent)}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex:none}
 .lang button{border:0;background:none;padding:7px 11px;font:500 13px/1 var(--mono);cursor:pointer;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -77,10 +80,13 @@ button{font:inherit;color:inherit}
     <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div><b id="brand">Radioactivity</b><span id="sub">Animated course · about 1 h 10</span></div>
   </div>
-  <div class="lang" role="group" aria-label="Langue · Language · Sprog">
-    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="da" aria-pressed="false">DA</button>
+  <div class="top-r">
+    <a class="hpge-link" href="hpge.html" title="How an HPGe detector works">HPGe ↗</a>
+    <div class="lang" role="group" aria-label="Langue · Language · Sprog">
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="da" aria-pressed="false">DA</button>
+    </div>
   </div>
 </header>
 <nav class="prog" id="prog" aria-label="Chapters"></nav>
