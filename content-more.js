@@ -65,7 +65,7 @@
             `p + e⁻ → n + ν. Même résultat que β⁺ : A inchangé, Z − 1. Exemple : {55,26,Fe} + e⁻ → {55,25,Mn} + ν.`,
             `Rien de chargé ne sort du noyau : seulement un neutrino, toujours avec la même énergie.`,
             `L'électron capturé laisse un trou dans la couche interne. Un électron extérieur y tombe et l'atome émet un <b>rayon X</b> (ici 5,9 keV) ou éjecte un autre électron (électron Auger). C'est ainsi qu'on détecte cette désintégration.`,
-            `La capture est la seule possibilité quand l'énergie disponible est inférieure à 1,022 MeV, le prix à payer pour créer un positon en β⁺.`
+            `La capture est la seule possibilité quand l'énergie disponible est inférieure à 1,022 MeV (deux fois la masse de l'électron, le seuil d'énergie de la désintégration β⁺).`
           ],
           fact: `Le potassium 40 se désintègre par capture électronique en argon 40 dans environ 11 % des cas. Presque tout l'argon de l'air, près de 1 % de l'atmosphère, a été produit ainsi. C'est aussi la base de la datation potassium-argon des roches.`
         },
@@ -219,7 +219,7 @@
             `p + e⁻ → n + ν. Same result as β⁺: A unchanged, Z − 1. Example: {55,26,Fe} + e⁻ → {55,25,Mn} + ν.`,
             `Nothing charged leaves the nucleus: only a neutrino, always with the same energy.`,
             `The captured electron leaves a hole in the inner shell. An outer electron drops into it and the atom emits an <b>X-ray</b> (here 5.9 keV) or ejects another electron (an Auger electron). That is how this decay is detected.`,
-            `Capture is the only possibility when the available energy is below 1.022 MeV, the price of creating a positron in β⁺ decay.`
+            `Capture is the only possibility when the available energy is below 1.022 MeV (twice the electron mass, the energy threshold for β⁺ decay).`
           ],
           fact: `Potassium-40 decays by electron capture into argon-40 in about 11 % of cases. Almost all the argon in the air, nearly 1 % of the atmosphere, was produced this way. It is also the basis of potassium–argon dating of rocks.`
         },
@@ -373,7 +373,7 @@
             `p + e⁻ → n + ν. Samme resultat som β⁺: A uændret, Z − 1. Eksempel: {55,26,Fe} + e⁻ → {55,25,Mn} + ν.`,
             `Intet ladet forlader kernen: kun en neutrino, altid med samme energi.`,
             `Den indfangede elektron efterlader et hul i den inderste skal. En ydre elektron falder ned i hullet, og atomet udsender en <b>røntgenfoton</b> (her 5,9 keV) eller skyder en anden elektron ud (en Auger-elektron). Sådan påviser man henfaldet.`,
-            `Indfangning er den eneste mulighed, når den tilgængelige energi er under 1,022 MeV, som er prisen for at skabe en positron ved β⁺-henfald.`
+            `Indfangning er den eneste mulighed, når den tilgængelige energi er under 1,022 MeV (to gange elektronens masse, energitærsklen for β⁺-henfald).`
           ],
           fact: `Kalium-40 henfalder ved elektronindfangning til argon-40 i omkring 11 % af tilfældene. Næsten al argon i luften, knap 1 % af atmosfæren, er dannet på den måde. Det er også grundlaget for kalium-argon-datering af bjergarter.`
         },
@@ -1310,7 +1310,7 @@
             `Dans une diode branchée en inverse, la tension repousse les charges libres loin de la jonction. Il apparaît une <b>zone déplétée</b>, sans charges libres mais avec un fort champ électrique : c'est le volume sensible.`,
             `La zone déplétée s'étend avec la tension, et d'autant plus que le cristal est pur. Avec du germanium ultra-pur elle atteint plusieurs centimètres : assez pour arrêter des γ.`,
             `Dans la zone déplétée, une particule libère des paires électron-trou. Le champ les sépare et les envoie vers les deux contacts : une impulsion. En dehors, les paires se recombinent et l'on ne voit rien.`,
-            `Libérer une paire coûte environ 3 eV dans le germanium et 3,6 eV dans le silicium. Dans le germanium, la chaleur seule y parvient : d'où le refroidissement. Le silicium fonctionne à température ambiante, mais il est trop léger pour arrêter les γ : on l'utilise pour les α, les β et les rayons X.`
+            `Une particule dépense en moyenne environ 3 eV pour libérer une paire dans le germanium et 3,6 eV dans le silicium. Comme la bande interdite du germanium est plus étroite (0,67 eV contre 1,12 eV pour le silicium), la chaleur ambiante suffit à y libérer des charges : d'où le refroidissement. Le silicium fonctionne à température ambiante, mais il est trop léger pour arrêter les γ : on l'utilise pour les α, les β et les rayons X.`
           ],
           fact: `La même diode de silicium branchée en inverse, répétée des millions de fois, forme le capteur d'un appareil photo numérique. Elle détecte les photons de lumière comme un détecteur α détecte les particules α.`
         },
@@ -1379,12 +1379,12 @@
           cap: `Arrivées aléatoires de particules sur un détecteur dont le temps mort vaut 100 microsecondes, valeur typique d'un compteur Geiger. Traits noirs : comptées. Traits rouges : perdues.`,
           points: [
             `Les arrivées sont aléatoires : même à un taux moyen modéré, deux particules arrivent parfois très près l'une de l'autre.`,
-            `Avec un temps mort τ et un taux mesuré m, le taux réel vaut n = m / (1 − m·τ). L'appareil applique cette correction.`,
+            `Pour un temps mort non paralysable τ et un taux mesuré m, le taux réel vaut n = m / (1 − m·τ). L'appareil applique cette correction.`,
             `Temps morts typiques : environ 100 microsecondes pour un tube Geiger, quelques microsecondes pour un compteur proportionnel ou un spectromètre.`,
             `En spectrométrie, deux impulsions qui se chevauchent s'additionnent et tombent au mauvais endroit du spectre : c'est l'<b>empilement</b>.`,
             `La règle pratique : éloigner ou diluer une source trop forte, plutôt que de se fier à une grosse correction.`
           ],
-          fact: `Dans un champ très intense, un tube Geiger peut saturer et n'indiquer presque rien. Les appareils modernes le détectent et affichent une alarme de surcharge.`
+          fact: `Dans un champ très intense, un tube Geiger se comporte comme un détecteur paralysable : chaque nouvelle arrivée prolonge le temps mort, si bien qu'il peut saturer et n'indiquer presque rien. Les appareils modernes le détectent et affichent une alarme de surcharge.`
         }
       },
       quizLead: `Vingt questions. Prends ton temps.`,
@@ -1471,7 +1471,7 @@
             `In a diode connected in reverse, the voltage pushes the free charges away from the junction. A <b>depleted zone</b> appears, with no free charges but a strong electric field: this is the sensitive volume.`,
             `The depleted zone grows with the voltage, and all the more when the crystal is pure. With ultra-pure germanium it reaches several centimetres: enough to stop γ rays.`,
             `In the depleted zone, a particle frees electron–hole pairs. The field separates them and sends them to the two contacts: a pulse. Outside it, the pairs recombine and nothing is seen.`,
-            `Freeing a pair costs about 3 eV in germanium and 3.6 eV in silicon. In germanium heat alone can do it: hence the cooling. Silicon works at room temperature, but it is too light to stop γ rays: it is used for α particles, β particles and X-rays.`
+            `A particle needs about 3 eV on average to free a pair in germanium and 3.6 eV in silicon. Because germanium has a smaller band gap (0.67 eV vs 1.12 eV in silicon), room-temperature heat alone frees charges in it: hence the cooling. Silicon works at room temperature, but it is too light to stop γ rays: it is used for α particles, β particles and X-rays.`
           ],
           fact: `The same reverse-biased silicon diode, repeated millions of times, makes the sensor of a digital camera. It detects photons of light the way an α detector detects α particles.`
         },
@@ -1540,12 +1540,12 @@
           cap: `Random arrivals of particles on a detector with a dead time of 100 microseconds, typical of a Geiger counter. Dark lines: counted. Red lines: lost.`,
           points: [
             `Arrivals are random: even at a moderate average rate, two particles sometimes arrive very close together.`,
-            `With a dead time τ and a measured rate m, the true rate is n = m / (1 − m·τ). The instrument applies this correction.`,
+            `For a non-paralyzable dead time τ and a measured rate m, the true rate is n = m / (1 − m·τ). The instrument applies this correction.`,
             `Typical dead times: about 100 microseconds for a Geiger tube, a few microseconds for a proportional counter or a spectrometer.`,
             `In spectrometry, two pulses that overlap add up and land in the wrong place in the spectrum: this is <b>pile-up</b>.`,
             `The practical rule: move a strong source away or dilute it, rather than trust a large correction.`
           ],
-          fact: `In a very intense field a Geiger tube can saturate and read almost nothing. Modern instruments detect this and show an overload alarm.`
+          fact: `In a very intense field a Geiger tube behaves as a paralyzable detector: each new arrival extends the dead time, so it can saturate and read almost nothing. Modern instruments detect this and show an overload alarm.`
         }
       },
       quizLead: `Twenty questions. Take your time.`,
@@ -1632,7 +1632,7 @@
             `I en diode koblet i spærreretningen skubber spændingen de frie ladninger væk fra overgangen. Der opstår en <b>udtømt zone</b> uden frie ladninger, men med et stærkt elektrisk felt: det er det følsomme volumen.`,
             `Den udtømte zone vokser med spændingen, og mest når krystallen er ren. Med højrent germanium når den flere centimeter: nok til at stoppe γ-stråling.`,
             `I den udtømte zone frigør en partikel elektron-hul-par. Feltet skiller dem ad og sender dem til de to kontakter: en puls. Uden for zonen rekombinerer parrene, og man ser ingenting.`,
-            `Det koster cirka 3 eV at frigøre et par i germanium og 3,6 eV i silicium. I germanium kan varmen alene gøre det: derfor kølingen. Silicium virker ved stuetemperatur, men er for let til at stoppe γ-stråling: det bruges til α-partikler, β-partikler og røntgenstråling.`
+            `En partikel bruger i gennemsnit cirka 3 eV på at frigøre et par i germanium og 3,6 eV i silicium. Fordi båndgabet i germanium er smallere (0,67 eV mod 1,12 eV i silicium), kan stuetemperaturen alene frigøre ladninger i det: derfor kølingen. Silicium virker ved stuetemperatur, men er for let til at stoppe γ-stråling: det bruges til α-partikler, β-partikler og røntgenstråling.`
           ],
           fact: `Den samme siliciumdiode i spærreretningen, gentaget millioner af gange, udgør sensoren i et digitalkamera. Den registrerer lysfotoner, ligesom en α-detektor registrerer α-partikler.`
         },
@@ -1701,12 +1701,12 @@
           cap: `Tilfældige ankomster af partikler til en detektor med en dødtid på 100 mikrosekunder, typisk for en geigertæller. Mørke streger: talt. Røde streger: tabt.`,
           points: [
             `Ankomsterne er tilfældige: selv ved en moderat gennemsnitshastighed kommer to partikler nogle gange meget tæt på hinanden.`,
-            `Med dødtiden τ og den målte hastighed m er den sande hastighed n = m / (1 − m·τ). Instrumentet foretager denne korrektion.`,
+            `For en ikke-paralyserbar dødtid τ og en målt hastighed m er den sande hastighed n = m / (1 − m·τ). Instrumentet foretager denne korrektion.`,
             `Typiske dødtider: omkring 100 mikrosekunder for et geigerrør, nogle få mikrosekunder for en proportionaltæller eller et spektrometer.`,
             `I spektrometri lægges to pulser, der overlapper, sammen og havner det forkerte sted i spektret: det kaldes <b>pile-up</b>.`,
             `Tommelfingerreglen: flyt en stærk kilde længere væk, eller fortynd den, i stedet for at stole på en stor korrektion.`
           ],
-          fact: `I et meget kraftigt strålingsfelt kan et geigerrør gå i mætning og næsten ikke vise noget. Moderne instrumenter opdager det og viser en overbelastningsalarm.`
+          fact: `I et meget kraftigt strålingsfelt opfører et geigerrør sig som en paralyserbar detektor: hver ny ankomst forlænger dødtiden, så det kan gå i mætning og næsten ikke vise noget. Moderne instrumenter opdager det og viser en overbelastningsalarm.`
         }
       },
       quizLead: `Tyve spørgsmål. Tag dig god tid.`,

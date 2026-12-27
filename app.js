@@ -410,7 +410,7 @@ A.chain = {
     g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(tx - 9, ty - 10, 18, 20);
     // info on the current nuclide
     g.fillStyle = C.stage; g.fillRect(45, 45, 206, 66); g.fillRect(250, 164, 138, 62);
-    const cu = ch[k], w = nucLabel(54, 86, cu[1], cu[2], cu[0], 24, C.ink);
+    const cu = ch[k], w = nucLabel(54, 86, cu[4] || cu[1], cu[2], cu[0], 24, C.ink);
     txt('T½', 64 + w, 70, { size: 9, color: C.muted }); txt(L.hl[k], 64 + w, 84, { size: 10.5, w: 600 });
     txt(cu[3] === 'a' ? '→ α' : cu[3] === 'b' ? '→ β⁻' : '', 64 + w, 99, { size: 11, w: 600, color: colOf(cu[3]) });
     g.fillStyle = C.alpha; g.fillRect(258, 170, 9, 9); txt('α' + colon() + 'Z − 2, N − 2', 272, 178, { size: 9.5 });

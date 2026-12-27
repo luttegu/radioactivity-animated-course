@@ -195,13 +195,13 @@ function s3(t){
   panel(130,262,120,78);
   const sw=130+((t%2.4)/1.6)*120;x.save();x.strokeStyle=K.charge;x.lineWidth=2;x.lineJoin='round';x.beginPath();
   for(let X=142;X<=Math.min(238,sw);X++){const Y=324-40*pf(X-170);X===142?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();x.restore();
-  const L=k=>cl((t-.5-k*1.3)/.5);let a;
-  a=L(0);tag(a,57,150,57,186);txt(L('azote liquide','liquid nitrogen'),16,203,{al:'left',a});txt('−196 °C',16,221,{al:'left',a,c:K.ice});
-  a=L(1);tag(a,140,100,118,32);txt(L('tige de cuivre','copper rod'),104,24,{a});
-  a=L(2);tag(a,196,130,74,246);txt(L('cristal de','germanium'),20,262,{al:'left',a});txt(L('germanium','crystal'),20,280,{al:'left',a});
-  a=L(3);tag(a,316,126,316,188);txt(L('échantillon','sample'),352,204,{al:'right',a});
-  a=L(4);tag(a,290,49,272,32);txt(L('blindage en plomb','lead shield'),268,24,{a});
-  a=L(5);tag(a,250,300,262,300);txt(L('électronique','electronics'),352,296,{al:'right',a});txt(L('et écran','and screen'),352,314,{al:'right',a});
+  const F=k=>cl((t-.5-k*1.3)/.5);let a;
+  a=F(0);tag(a,57,150,57,186);txt(L('azote liquide','liquid nitrogen'),16,203,{al:'left',a});txt('−196 °C',16,221,{al:'left',a,c:K.ice});
+  a=F(1);tag(a,140,100,118,32);txt(L('tige de cuivre','copper rod'),104,24,{a});
+  a=F(2);tag(a,196,130,74,246);txt(L('cristal de','germanium'),20,262,{al:'left',a});txt(L('germanium','crystal'),20,280,{al:'left',a});
+  a=F(3);tag(a,316,126,316,188);txt(L('échantillon','sample'),352,204,{al:'right',a});
+  a=F(4);tag(a,290,49,272,32);txt(L('blindage en plomb','lead shield'),268,24,{a});
+  a=F(5);tag(a,250,300,262,300);txt(L('électronique','electronics'),352,296,{al:'right',a});txt(L('et écran','and screen'),352,314,{al:'right',a});
 }
 function lattice(y0,imp){
   x.strokeStyle='rgba(127,208,245,.22)';x.lineWidth=1.2;x.beginPath();

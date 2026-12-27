@@ -6,7 +6,7 @@ window.COURSE = {
 
   // Uranium-238 series: symbol, A, Z, decay mode to the next one
   chain: [
-    ['U',238,92,'a'],['Th',234,90,'b'],['Pa',234,91,'b'],['U',234,92,'a'],['Th',230,90,'a'],
+    ['U',238,92,'a'],['Th',234,90,'b'],['Pa',234,91,'b','234m'],['U',234,92,'a'],['Th',230,90,'a'],
     ['Ra',226,88,'a'],['Rn',222,86,'a'],['Po',218,84,'a'],['Pb',214,82,'b'],['Bi',214,83,'b'],
     ['Po',214,84,'a'],['Pb',210,82,'b'],['Bi',210,83,'b'],['Po',210,84,'a'],['Pb',206,82,'s']
   ],
@@ -116,25 +116,25 @@ window.COURSE = {
         lead: `Personne ne peut dire quand un noyau donné va se désintégrer. Mais pour un grand nombre de noyaux, le résultat est très prévisible.`,
         cap: `400 noyaux. Chacun a la même chance de se désintégrer à chaque instant. En pointillés : la loi théorique.`,
         points: [
-          `Chaque noyau a la même probabilité λ de se désintégrer à chaque seconde, quel que soit son âge. Un noyau n'a pas de mémoire.`,
+          `Chaque noyau a le même taux de désintégration λ (probabilité par unité de temps), quel que soit son âge. Un noyau n'a pas de mémoire.`,
           `La <b>demi-vie T½</b> est le temps au bout duquel la moitié des noyaux s'est désintégrée. Après 2 T½ il en reste un quart, après 10 T½ environ 0,1 %.`,
           `Loi : N(t) = N₀ · (½)<sup>t/T½</sup> = N₀ · e<sup>−λt</sup>, avec T½ = ln 2 / λ.`,
           `L'<b>activité</b> A = λN est le nombre de désintégrations par seconde. Unité : le becquerel (1 Bq = 1 désintégration par seconde).`
         ],
-        fact: `Les demi-vies vont d'une fraction de microseconde (polonium 214 : 164 µs) à des milliards d'années (uranium 238 : 4,5 milliards d'années, à peu près l'âge de la Terre).`
+        fact: `Les demi-vies vont d'une fraction de milliseconde (polonium 214 : 164 µs) à des milliards d'années (uranium 238 : 4,5 milliards d'années, à peu près l'âge de la Terre).`
       },
       quantum: {
         title: `Le secret quantique : l'effet tunnel`,
         lead: `En physique classique, une particule α ne pourrait jamais sortir du noyau : elle n'a pas assez d'énergie pour franchir la barrière. La mécanique quantique lui permet de passer à travers.`,
         cap: `Résolution numérique de l'équation de Schrödinger pour une particule dans un puits fermé par une barrière (barrière carrée, unités arbitraires). Avec une barrière 1,6 fois plus épaisse, la fuite est environ 5 fois plus lente.`,
         points: [
-          `Le noyau est un <b>puits</b> entouré d'une <b>barrière</b>. Dans l'uranium 238, la particule α a 4,3 MeV alors que la barrière dépasse 25 MeV.`,
+          `Le noyau est un <b>puits</b> entouré d'une <b>barrière</b>. Dans l'uranium 238, la particule α a 4,2 MeV alors que la barrière dépasse 25 MeV.`,
           `Une particule quantique est décrite par une <b>fonction d'onde ψ</b>. |ψ|² donne la probabilité de la trouver à chaque endroit.`,
           `L'onde ne s'arrête pas net à la barrière : une petite partie passe à travers. Il y a donc une petite probabilité de trouver la particule α dehors. C'est l'<b>effet tunnel</b> (Gamow, 1928).`,
           `L'animation résout l'équation de Schrödinger en direct. La probabilité à l'intérieur baisse de la même fraction à chaque intervalle de temps : la loi exponentielle apparaît toute seule.`,
           `Épaissis un peu la barrière : la fuite ralentit énormément. Voilà pourquoi les demi-vies vont de la microseconde au milliard d'années.`
         ],
-        fact: `Dans l'uranium 238, la particule α frappe la barrière environ 10²¹ fois par seconde, avec une chance d'environ 10⁻³⁸ à chaque fois. Il lui faut en moyenne 4,5 milliards d'années. Le polonium 212 émet des α deux fois plus énergétiques que le thorium 232 et se désintègre 10²⁴ fois plus vite.`
+        fact: `Dans l'uranium 238, la particule α frappe la barrière environ 10²¹ fois par seconde, avec une chance d'environ 10⁻³⁸ à chaque fois. Sa demi-vie est de 4,5 milliards d'années. Le polonium 212 émet des α deux fois plus énergétiques que le thorium 232 et se désintègre 10²⁴ fois plus vite.`
       },
       chain: {
         title: `Les chaînes de désintégration`,
@@ -304,25 +304,25 @@ window.COURSE = {
         lead: `Nobody can say when one given nucleus will decay. But for a large number of nuclei, the outcome is very predictable.`,
         cap: `400 nuclei. Each has the same chance of decaying at every instant. Dashed: the theoretical law.`,
         points: [
-          `Every nucleus has the same probability λ of decaying each second, whatever its age. A nucleus has no memory.`,
+          `Every nucleus has the same decay rate λ (probability per unit time), whatever its age. A nucleus has no memory.`,
           `The <b>half-life T½</b> is the time after which half of the nuclei have decayed. After 2 T½ a quarter is left, after 10 T½ about 0.1 %.`,
           `Law: N(t) = N₀ · (½)<sup>t/T½</sup> = N₀ · e<sup>−λt</sup>, with T½ = ln 2 / λ.`,
           `The <b>activity</b> A = λN is the number of decays per second. Unit: the becquerel (1 Bq = 1 decay per second).`
         ],
-        fact: `Half-lives range from a fraction of a microsecond (polonium-214: 164 µs) to billions of years (uranium-238: 4.5 billion years, about the age of the Earth).`
+        fact: `Half-lives range from a fraction of a millisecond (polonium-214: 164 µs) to billions of years (uranium-238: 4.5 billion years, about the age of the Earth).`
       },
       quantum: {
         title: `The quantum secret: tunnelling`,
         lead: `In classical physics an α particle could never leave the nucleus: it does not have enough energy to get over the barrier. Quantum mechanics lets it go through.`,
         cap: `Numerical solution of the Schrödinger equation for a particle in a well closed by a barrier (square barrier, arbitrary units). With a barrier 1.6 times thicker, the leak is about 5 times slower.`,
         points: [
-          `The nucleus is a <b>well</b> surrounded by a <b>barrier</b>. In uranium-238 the α has 4.3 MeV, while the barrier is more than 25 MeV high.`,
+          `The nucleus is a <b>well</b> surrounded by a <b>barrier</b>. In uranium-238 the α has 4.2 MeV, while the barrier is more than 25 MeV high.`,
           `A quantum particle is described by a <b>wave function ψ</b>. |ψ|² gives the probability of finding it at each place.`,
           `The wave does not stop dead at the barrier: a small part leaks through. So there is a small probability of finding the α outside. This is the <b>tunnel effect</b> (Gamow, 1928).`,
           `The animation solves the Schrödinger equation live. The probability inside drops by the same fraction in each time interval: the exponential law appears by itself.`,
           `Make the barrier a little thicker and the leak slows down enormously. That is why half-lives span from microseconds to billions of years.`
         ],
-        fact: `In uranium-238 the α hits the barrier about 10²¹ times per second, with a chance of about 10⁻³⁸ each time. On average it needs 4.5 billion years. Polonium-212 emits α particles with twice the energy of those from thorium-232 and decays 10²⁴ times faster.`
+        fact: `In uranium-238 the α hits the barrier about 10²¹ times per second, with a chance of about 10⁻³⁸ each time. Its half-life is 4.5 billion years. Polonium-212 emits α particles with twice the energy of those from thorium-232 and decays 10²⁴ times faster.`
       },
       chain: {
         title: `Decay chains`,
@@ -492,25 +492,25 @@ window.COURSE = {
         lead: `Ingen kan sige, hvornår en bestemt kerne henfalder. Men for et stort antal kerner er resultatet meget forudsigeligt.`,
         cap: `400 kerner. Hver har samme chance for at henfalde i hvert øjeblik. Stiplet: den teoretiske lov.`,
         points: [
-          `Hver kerne har samme sandsynlighed λ for at henfalde hvert sekund, uanset hvor gammel den er. En kerne har ingen hukommelse.`,
+          `Hver kerne har samme henfaldsrate λ (sandsynlighed pr. tidsenhed), uanset hvor gammel den er. En kerne har ingen hukommelse.`,
           `<b>Halveringstiden T½</b> er den tid, der går, før halvdelen af kernerne er henfaldet. Efter 2 T½ er en fjerdedel tilbage, efter 10 T½ cirka 0,1 %.`,
           `Henfaldsloven: N(t) = N₀ · (½)<sup>t/T½</sup> = N₀ · e<sup>−λt</sup>, hvor T½ = ln 2 / λ.`,
           `<b>Aktiviteten</b> A = λN er antallet af henfald pr. sekund. Enhed: becquerel (1 Bq = 1 henfald pr. sekund).`
         ],
-        fact: `Halveringstider spænder fra brøkdele af et mikrosekund (polonium-214: 164 µs) til milliarder af år (uran-238: 4,5 milliarder år, omtrent Jordens alder).`
+        fact: `Halveringstider spænder fra brøkdele af et millisekund (polonium-214: 164 µs) til milliarder af år (uran-238: 4,5 milliarder år, omtrent Jordens alder).`
       },
       quantum: {
         title: `Kvantehemmeligheden: tunneleffekten`,
         lead: `I klassisk fysik kunne en α-partikel aldrig forlade kernen: den har ikke energi nok til at komme over barrieren. Kvantemekanikken lader den gå igennem.`,
         cap: `Numerisk løsning af Schrödingerligningen for en partikel i en brønd lukket af en barriere (firkantet barriere, vilkårlige enheder). Med en barriere, der er 1,6 gange tykkere, går lækagen cirka 5 gange langsommere.`,
         points: [
-          `Kernen er en <b>brønd</b> omgivet af en <b>barriere</b>. I uran-238 har α-partiklen 4,3 MeV, mens barrieren er over 25 MeV høj.`,
+          `Kernen er en <b>brønd</b> omgivet af en <b>barriere</b>. I uran-238 har α-partiklen 4,2 MeV, mens barrieren er over 25 MeV høj.`,
           `En kvantepartikel beskrives med en <b>bølgefunktion ψ</b>. |ψ|² giver sandsynligheden for at finde den hvert sted.`,
           `Bølgen stopper ikke brat ved barrieren: en lille del siver igennem. Der er altså en lille sandsynlighed for at finde α-partiklen udenfor. Det er <b>tunneleffekten</b> (Gamow, 1928).`,
           `Animationen løser Schrödingerligningen, mens du ser på. Sandsynligheden indeni falder med samme brøkdel i hvert tidsrum: eksponentialloven kommer helt af sig selv.`,
           `Gør barrieren lidt tykkere, og lækagen bliver enormt meget langsommere. Derfor spænder halveringstider fra mikrosekunder til milliarder af år.`
         ],
-        fact: `I uran-238 rammer α-partiklen barrieren omkring 10²¹ gange i sekundet med en chance på cirka 10⁻³⁸ hver gang. I gennemsnit tager det 4,5 milliarder år. Polonium-212 udsender α-partikler med dobbelt så høj energi som thorium-232 og henfalder 10²⁴ gange hurtigere.`
+        fact: `I uran-238 rammer α-partiklen barrieren omkring 10²¹ gange i sekundet med en chance på cirka 10⁻³⁸ hver gang. Dens halveringstid er 4,5 milliarder år. Polonium-212 udsender α-partikler med dobbelt så høj energi som thorium-232 og henfalder 10²⁴ gange hurtigere.`
       },
       chain: {
         title: `Henfaldskæder`,
