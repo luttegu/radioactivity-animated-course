@@ -1809,6 +1809,7 @@ function renderText() {
   const id = D.order[idx], ch = D[lang].ch[id], n = D.order.length, quiz = id === 'quiz';
   document.documentElement.lang = lang;
   $('brand').textContent = U.brand; $('sub').textContent = U.sub;
+  const nEl = $('note'); if (nEl) nEl.textContent = lang === 'fr' ? 'Illustratif et simplifié. Conçu pour se faire une intuition, pas pour réviser un examen.' : lang === 'da' ? 'Illustrativt og forenklet. Lavet for at give en intuitiv fornemmelse, ikke til eksamenslæsning.' : 'Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.';
   const part = D.parts ? D.parts.findIndex(p => p.indexOf(id) >= 0) : -1;
   $('eyebrow').textContent = (part >= 0 ? D[lang].parts[part] + ' · ' : '') + U.chapter + ' ' + (idx + 1) + ' ' + U.of + ' ' + n;
   $('title').textContent = ch.title; $('lead').textContent = ch.lead;

@@ -78,6 +78,7 @@ button{font:700 18px/1 var(--body);min-height:54px;padding:0 14px;border-radius:
 <p id="cap" aria-live="polite">La lumière que nous voyons n’est qu’une petite partie d’une grande famille, qui va des ondes radio aux rayons X. Les rayons gamma en sont les membres les plus énergiques. Nos yeux ne les voient pas, mais il en sort un peu de partout : du sol, des aliments, et même de notre corps.</p>
 <button id="auto" type="button" aria-pressed="false">Lecture automatique</button>
 <a id="backCourse" href="./" style="color:var(--ice);font-size:15px;text-decoration:none;align-self:flex-start">← Radioactivity course</a>
+<p id="note" style="margin:0;font-size:13px;color:var(--muted)">Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.</p>
 
 </main>
 <script>
@@ -380,6 +381,7 @@ function words(){
   $('back').textContent=L('Retour','Back');$('next').textContent=i===S.length-1?L('Revoir','Start again'):L('Suivant','Next');
   $('auto').textContent=auto?L('Arrêter la lecture automatique','Stop autoplay'):L('Lecture automatique','Autoplay');
   $('backCourse').textContent=L('← Cours Radioactivité','← Radioactivity course');
+  $('note').textContent=L('Illustratif et simplifié. Conçu pour se faire une intuition, pas pour réviser un examen.','Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.');
   $('fr').setAttribute('aria-pressed',!EN);$('en').setAttribute('aria-pressed',EN);
   document.documentElement.lang=EN?'en':'fr';
   C.setAttribute('aria-label',L('Dessin animé d’un détecteur au germanium : réservoir d’azote liquide, cristal, échantillon et écran.','Animated drawing of a germanium detector: liquid nitrogen tank, crystal, sample and screen.'));
