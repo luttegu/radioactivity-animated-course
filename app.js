@@ -1862,7 +1862,7 @@ function frame(now) {
 
 function start(saved) {
   readColors();
-  try { const l = localStorage.getItem('radio-lang'); if (l && D[l]) lang = l; else { const n = (navigator.language || 'en').slice(0, 2); lang = n === 'fr' ? 'fr' : n === 'da' ? 'da' : 'en'; } } catch (e) {}
+  try { const l = localStorage.getItem('radio-lang'); if (l && D[l]) lang = l; else lang = 'en'; } catch (e) {}
   if (saved && D[saved.lang]) lang = saved.lang;
   L = D[lang].cv; U = D[lang].ui;
   let i = D.order.indexOf(location.hash.slice(1)); if (i < 0) i = saved && saved.idx != null ? saved.idx : 0;
