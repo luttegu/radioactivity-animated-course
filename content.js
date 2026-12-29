@@ -59,7 +59,7 @@ window.COURSE = {
           `<b>Z</b> = nombre de protons (numéro atomique). Il fixe l'élément : 6 protons, c'est toujours du carbone.`,
           `<b>A</b> = protons + neutrons (nombre de nucléons). On écrit {14,6,C} : A en haut, Z en bas.`,
           `Les <b>isotopes</b> ont le même Z mais un nombre de neutrons différent. Même chimie, noyau différent.`,
-          `{12C} et {13C} sont stables. {14C} a deux neutrons de plus et il est radioactif.`
+          `{12C} et {13C} sont stables. {14C} a deux neutrons de plus que {12C} et il est radioactif.`
         ],
         fact: `Si un atome avait la taille d'un stade de football, le noyau serait un petit pois au centre, avec plus de 99,9 % de la masse.`
       },
@@ -92,7 +92,7 @@ window.COURSE = {
         lead: `Dans le noyau, un neutron se change en proton (β⁻) ou un proton en neutron (β⁺). A ne change pas, Z varie d'une unité.`,
         cap: `À gauche : une désintégration. À droite : l'énergie de la particule β sur un grand nombre de désintégrations (forme du spectre simplifiée).`,
         points: [
-          `<b>β⁻</b> : n → p + e⁻ + ν̄. Exemple : {14,6,C} → {14,7,N}. L'électron est créé à cet instant ; il n'était pas dans le noyau.`,
+          `<b>β⁻</b> : n → p + e⁻ + ν̄. Exemple : {14,6,C} → {14,7,N} + e⁻ + ν̄. L'électron est créé à cet instant ; il n'était pas dans le noyau.`,
           `<b>β⁺</b> : p → n + e⁺ + ν. Le positon (antimatière) rencontre vite un électron : les deux disparaissent en deux photons γ de 511 keV. Un proton peut aussi capturer un électron de l'atome (capture électronique).`,
           `L'énergie de l'électron change d'une désintégration à l'autre, car il la partage avec une particule presque indétectable : le <b>neutrino</b>.`,
           `La cause est l'<b>interaction faible</b> : un quark change de nature (d → u pour β⁻).`
@@ -247,9 +247,9 @@ window.COURSE = {
           `<b>Z</b> = number of protons (atomic number). It decides the element: 6 protons is always carbon.`,
           `<b>A</b> = protons + neutrons (nucleon number). We write {14,6,C}: A on top, Z below.`,
           `<b>Isotopes</b> have the same Z but different numbers of neutrons. Same chemistry, different nucleus.`,
-          `{12C} and {13C} are stable. {14C} has two more neutrons and is radioactive.`
+          `{12C} and {13C} are stable. {14C} has two more neutrons than {12C} and is radioactive.`
         ],
-        fact: `If an atom were the size of a football stadium, the nucleus would be a pea at the centre, holding more than 99.9 % of the mass.`
+        fact: `If an atom were the size of a football stadium, the nucleus would be a pea at the centre, holding more than 99.9% of the mass.`
       },
       stability: {
         title: `Why are some nuclei unstable?`,
@@ -280,7 +280,7 @@ window.COURSE = {
         lead: `Inside the nucleus, a neutron turns into a proton (β⁻) or a proton into a neutron (β⁺). A stays the same, Z changes by one.`,
         cap: `Left: a single decay. Right: the energy of the β particle over many decays (simplified spectrum shape).`,
         points: [
-          `<b>β⁻</b>: n → p + e⁻ + ν̄. Example: {14,6,C} → {14,7,N}. The electron is created at that instant; it was not sitting inside the nucleus.`,
+          `<b>β⁻</b>: n → p + e⁻ + ν̄. Example: {14,6,C} → {14,7,N} + e⁻ + ν̄. The electron is created at that instant; it was not sitting inside the nucleus.`,
           `<b>β⁺</b>: p → n + e⁺ + ν. The positron (antimatter) soon meets an electron: both vanish into two γ photons of 511 keV. A proton can also capture one of the atom's electrons (electron capture).`,
           `The electron's energy differs from one decay to the next, because it shares the energy with an almost undetectable particle: the <b>neutrino</b>.`,
           `The cause is the <b>weak interaction</b>: one quark changes type (d → u for β⁻).`
@@ -305,7 +305,7 @@ window.COURSE = {
         cap: `400 nuclei. Each has the same chance of decaying at every instant. Dashed: the theoretical law.`,
         points: [
           `Every nucleus has the same decay rate λ (probability per unit time), whatever its age. A nucleus has no memory.`,
-          `The <b>half-life T½</b> is the time after which half of the nuclei have decayed. After 2 T½ a quarter is left, after 10 T½ about 0.1 %.`,
+          `The <b>half-life T½</b> is the time after which half of the nuclei have decayed. After 2 T½ a quarter is left, after 10 T½ about 0.1%.`,
           `Law: N(t) = N₀ · (½)<sup>t/T½</sup> = N₀ · e<sup>−λt</sup>, with T½ = ln 2 / λ.`,
           `The <b>activity</b> A = λN is the number of decays per second. Unit: the becquerel (1 Bq = 1 decay per second).`
         ],
@@ -339,14 +339,14 @@ window.COURSE = {
       matter: {
         title: `Radiation meets matter`,
         lead: `α, β and γ radiation is ionising: it tears electrons off the atoms it passes. The more it ionises, the sooner it stops.`,
-        cap: `Illustration for 662 keV γ rays: about 30 % get through 1 cm of lead.`,
+        cap: `Illustration for 662 keV γ rays: about 30% get through 1 cm of lead.`,
         points: [
           `<b>α</b>: heavy and doubly charged. Stopped by a sheet of paper or a few centimetres of air. It cannot get through skin, but an α emitter is dangerous if breathed in or swallowed.`,
           `<b>β</b>: light electrons. They travel a few metres in air and are stopped by a few millimetres of aluminium or plastic.`,
           `<b>γ</b>: no charge, very penetrating. Never completely stopped, only weakened: every centimetre of lead removes the same fraction.`,
           `Three rules of protection: less <b>time</b>, more <b>distance</b> (twice as far, four times less) and <b>shielding</b>.`
         ],
-        fact: `An exponential again: 1 cm of lead lets about 30 % of the γ rays from caesium-137 through, 2 cm about 8 %, 3 cm about 2 %.`
+        fact: `An exponential again: 1 cm of lead lets about 30% of the γ rays from caesium-137 through, 2 cm about 8%, 3 cm about 2%.`
       },
       detect: {
         title: `Detecting and measuring`,
@@ -356,7 +356,7 @@ window.COURSE = {
           `In a <b>Geiger counter</b> the particle ionises the gas; a high voltage amplifies this into an avalanche: one click.`,
           `<b>Becquerel (Bq)</b>: activity of the source, in decays per second. <b>Gray (Gy)</b>: energy absorbed per kilogram. <b>Sievert (Sv)</b>: effect on the body, taking the type of radiation into account.`,
           `A detector sees only part of the particles: those that head its way and interact. This efficiency has to be calibrated.`,
-          `Because decay is random, counting N events has an uncertainty of about √N. 100 counts: ±10 %. 10,000 counts: ±1 %.`
+          `Because decay is random, counting N events has an uncertainty of about √N. 100 counts: ±10%. 10,000 counts: ±1%.`
         ],
         fact: `The old unit, the curie, is the activity of 1 gram of radium: 37 billion becquerels. The becquerel is a very small unit!`
       },
@@ -377,7 +377,7 @@ window.COURSE = {
         lead: `Six questions. Take your time.`,
         q: [
           { q: `Which radiation is stopped by a single sheet of paper?`, o: [`α`, `β`, `γ`], a: 0, e: `The α particle is heavy and doubly charged: it ionises a lot and stops very quickly.` },
-          { q: `After 3 half-lives, what fraction of the nuclei is left?`, o: [`1/3`, `1/6`, `1/8`, `none`], a: 2, e: `½ × ½ × ½ = 1/8, or 12.5 %.` },
+          { q: `After 3 half-lives, what fraction of the nuclei is left?`, o: [`1/3`, `1/6`, `1/8`, `none`], a: 2, e: `½ × ½ × ½ = 1/8, or 12.5%.` },
           { q: `What happens inside the nucleus in β⁻ decay?`, o: [`A neutron becomes a proton`, `A proton becomes a neutron`, `The nucleus loses 4 nucleons`], a: 0, e: `n → p + e⁻ + ν̄. Z goes up by 1, A does not change.` },
           { q: `How does the α particle get out of the nucleus?`, o: [`It jumps over the barrier`, `It tunnels through the barrier`, `An electron pushes it out`], a: 1, e: `Its wave leaks through the barrier: there is a small probability of finding it outside.` },
           { q: `Can we predict the moment when one given nucleus will decay?`, o: [`Yes, if we know its age`, `Yes, by measuring its temperature`, `No, only a probability`], a: 2, e: `Chance is fundamental here. Only the behaviour of a large number of nuclei is predictable.` },
@@ -411,7 +411,7 @@ window.COURSE = {
       paper: `papir`, alu: `aluminium 3 mm`, lead: `bly 1 cm`, pass: `slipper igennem`,
       counter: `tæller`, counts: `tællinger`, rate: `tællehastighed`, rel: `relativ usikkerhed`, tube: `geigerrør`,
       missed: `ikke registreret`, ageL: `Alder`, remain: `¹⁴C tilbage`, limit: `praktisk grænse`, halfLives: `halveringstider`,
-      hl: [`4,47 milliarder år`,`24,1 dage`,`1,16 minut`,`245.500 år`,`75.400 år`,`1.600 år`,`3,82 dage`,`3,1 minutter`,`27 minutter`,`19,9 minutter`,`164 mikrosekunder`,`22,2 år`,`5,01 dage`,`138 dage`,`stabil`],
+      hl: [`4,47 milliarder år`,`24,1 dage`,`1,16 minutter`,`245.500 år`,`75.400 år`,`1.600 år`,`3,82 dage`,`3,1 minutter`,`27 minutter`,`19,9 minutter`,`164 mikrosekunder`,`22,2 år`,`5,01 dage`,`138 dage`,`stabil`],
       steps: `8 α + 6 β⁻`
     },
     ch: {
@@ -435,7 +435,7 @@ window.COURSE = {
           `<b>Z</b> = antallet af protoner (atomnummeret). Det bestemmer grundstoffet: 6 protoner er altid kulstof.`,
           `<b>A</b> = protoner + neutroner (nukleontallet). Man skriver {14,6,C}: A øverst, Z nederst.`,
           `<b>Isotoper</b> har samme Z, men forskelligt antal neutroner. Samme kemi, forskellig kerne.`,
-          `{12C} og {13C} er stabile. {14C} har to neutroner mere og er radioaktiv.`
+          `{12C} og {13C} er stabile. {14C} har to neutroner mere end {12C} og er radioaktiv.`
         ],
         fact: `Hvis et atom var så stort som et fodboldstadion, ville kernen være en ært i midten med over 99,9 % af massen.`
       },
@@ -468,7 +468,7 @@ window.COURSE = {
         lead: `Inde i kernen bliver en neutron til en proton (β⁻) eller en proton til en neutron (β⁺). A er uændret, Z ændres med én.`,
         cap: `Til venstre: ét henfald. Til højre: β-partiklens energi over mange henfald (forenklet spektrum).`,
         points: [
-          `<b>β⁻</b>: n → p + e⁻ + ν̄. Eksempel: {14,6,C} → {14,7,N}. Elektronen opstår i samme øjeblik; den lå ikke inde i kernen.`,
+          `<b>β⁻</b>: n → p + e⁻ + ν̄. Eksempel: {14,6,C} → {14,7,N} + e⁻ + ν̄. Elektronen opstår i samme øjeblik; den lå ikke inde i kernen.`,
           `<b>β⁺</b>: p → n + e⁺ + ν. Positronen (antistof) møder hurtigt en elektron: begge forsvinder og bliver til to γ-fotoner på 511 keV. En proton kan også indfange en af atomets elektroner (elektronindfangning).`,
           `Elektronens energi er forskellig fra henfald til henfald, fordi den deler energien med en næsten usynlig partikel: <b>neutrinoen</b>.`,
           `Årsagen er den <b>svage vekselvirkning</b>: en kvark skifter type (d → u ved β⁻).`

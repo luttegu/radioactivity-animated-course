@@ -45,16 +45,16 @@ header .lang button[aria-pressed="true"]{background:var(--ice);border-color:var(
 h1{margin:0;font:700 27px/1.15 var(--display);text-wrap:balance;min-height:2.3em;display:flex;align-items:flex-end}
 </style>
 <header>
-  <p id="brand">Détecteur HPGe</p>
-  <div class="lang" role="group" aria-label="Langue / Language"><button id="fr" type="button" aria-pressed="true">FR</button><button id="en" type="button" aria-pressed="false">EN</button></div>
-  <p id="count">Étape 1 sur 11</p>
+  <p id="brand">HPGe detector</p>
+  <div class="lang" role="group" aria-label="Langue / Language"><button id="fr" type="button" aria-pressed="false">FR</button><button id="en" type="button" aria-pressed="true">EN</button></div>
+  <p id="count">Step 1 of 11</p>
 </header>
-<h1 id="ttl">Les rayons gamma : une lumière invisible</h1>
+<h1 id="ttl">Gamma rays: light we cannot see</h1>
 
 <style>
 canvas{display:block;width:100%;aspect-ratio:360/380;border-radius:14px}
 </style>
-<canvas id="stage" width="720" height="760" role="img" aria-label="Dessin animé d'un détecteur au germanium : un réservoir d'azote liquide à gauche, un cristal de germanium au centre, un échantillon à droite, et un écran en dessous.">Le dessin animé du détecteur s'affiche ici.</canvas>
+<canvas id="stage" width="720" height="760" role="img" aria-label="Animated drawing of a germanium detector: liquid nitrogen tank, crystal, sample and screen.">The animated detector drawing appears here.</canvas>
 
 <style>
 nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
@@ -65,18 +65,18 @@ button{font:700 18px/1 var(--body);min-height:54px;padding:0 14px;border-radius:
 #dots li{width:7px;height:7px;border-radius:50%;background:var(--line)}
 #dots li.on{background:var(--ray)}
 </style>
-<nav aria-label="Étapes">
-  <button id="back" type="button" disabled>Retour</button>
+<nav aria-label="Steps">
+  <button id="back" type="button" disabled>Back</button>
   <ol id="dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-  <button id="next" type="button">Suivant</button>
+  <button id="next" type="button">Next</button>
 </nav>
 
 <style>
 #cap{margin:0;min-height:10em;max-width:34em}
 #auto{align-self:flex-start;font-weight:400;font-size:16px;min-height:44px;color:var(--muted)}
 </style>
-<p id="cap" aria-live="polite">La lumière que nous voyons n’est qu’une petite partie d’une grande famille, qui va des ondes radio aux rayons X. Les rayons gamma en sont les membres les plus énergiques. Nos yeux ne les voient pas, mais il en sort un peu de partout : du sol, des aliments, et même de notre corps.</p>
-<button id="auto" type="button" aria-pressed="false">Lecture automatique</button>
+<p id="cap" aria-live="polite">The light we see is only a small part of a large family that runs from radio waves to X-rays. Gamma rays are its most energetic members. Our eyes cannot see them, yet a few come from almost everywhere: from the soil, from food, even from our own bodies.</p>
+<button id="auto" type="button" aria-pressed="false">Autoplay</button>
 <a id="backCourse" href="./" style="color:var(--ice);font-size:15px;text-decoration:none;align-self:flex-start">← Radioactivity course</a>
 <p id="note" style="margin:0;font-size:13px;color:var(--muted)">Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.</p>
 
@@ -231,7 +231,7 @@ function s5(t){
   const k=ease(cl((t%10-1)/4.5)),v=Math.round(lerp(20,-196,k)),col=k>.9?K.ice:WARM;
   rr(34,222,12,116,6);x.fillStyle='#0f2233';x.fill();x.strokeStyle=K.line;x.lineWidth=1.5;x.stroke();
   x.fillStyle=col;x.fillRect(37,lerp(232,326,k),6,340-lerp(232,326,k));x.beginPath();x.arc(40,344,9,0,TAU);x.fill();
-  txt((v>0?'+':'−')+Math.abs(v)+' °C',66,246,{al:'left',s:22,c:col});
+  txt((v>0?'+':v<0?'−':'')+Math.abs(v)+' °C',66,246,{al:'left',s:22,c:col});
   txt(L('agitation dans le cristal','restlessness in the crystal'),66,274,{al:'left',c:K.muted,s:13,w:400});
   trace(66,65,308,lerp(18,.6,k),col,t);
   txt(k>.97?L('silence : prêt à mesurer','quiet: ready to measure'):L('trop de bruit pour mesurer','too noisy to measure'),66,352,{al:'left',s:13,c:col});
@@ -358,8 +358,8 @@ const S=[
   p:'Les charges recueillies forment un minuscule signal électrique, qu’un amplificateur grossit. Un rayon faible donne une petite impulsion, un rayon fort une grande. La hauteur de l’impulsion mesure donc l’énergie du rayon, à quelques millièmes près.'},
  {d:s10,he:"Pulses are sorted by height",pe:"The electronics measure the height of each pulse and add one brick to the matching column, the way you would sort coins by size. Pulse after pulse, the columns grow: we learn how many rays arrived with each energy.",still:EV.length*TE+1,dur:25,h:'On trie les impulsions par hauteur',
   p:'L’électronique mesure la hauteur de chaque impulsion et ajoute une brique dans la colonne correspondante, comme on trierait des pièces de monnaie par taille. Impulsion après impulsion, les colonnes montent : on sait combien de rayons sont arrivés avec chaque énergie.'},
- {d:s11,he:"The result: a fingerprint",pe:"After thousands of rays, we get this chart, called a spectrum. Each kind of radioactive atom draws sharp peaks in it, always at the same energies. Here we see potassium-40, which is natural and found in every banana, and caesium-137, which is man-made. Where the peaks sit tells us which atoms are in the sample. How tall they are tells us how much.",still:13,dur:22,enter:e11,h:'Le résultat : une empreinte digitale',
-  p:'Après des milliers de rayons, on obtient ce graphique, appelé spectre. Chaque sorte d’atome radioactif y dessine des pics fins, toujours aux mêmes énergies. Ici, le potassium-40, naturel et présent dans chaque banane, et le césium-137, d’origine artificielle. La position des pics dit quels atomes sont dans l’échantillon. Leur hauteur dit en quelle quantité.'}
+ {d:s11,he:"The result: a fingerprint",pe:"After thousands of rays, we get this chart, called a spectrum. Each kind of radioactive atom draws sharp peaks in it, always at the same energies. Here we see potassium-40, which is natural and found in every banana, and caesium-137, which is man-made. Where the peaks sit tells us which atoms are in the sample. The size (area) of each peak tells us how much.",still:13,dur:22,enter:e11,h:'Le résultat : une empreinte digitale',
+  p:'Après des milliers de rayons, on obtient ce graphique, appelé spectre. Chaque sorte d’atome radioactif y dessine des pics fins, toujours aux mêmes énergies. Ici, le potassium-40, naturel et présent dans chaque banane, et le césium-137, d’origine artificielle. La position des pics dit quels atomes sont dans l’échantillon. La taille (surface) des pics dit en quelle quantité.'}
 ];
 
 /* ---------- mise en marche ---------- */
@@ -384,6 +384,7 @@ function words(){
   $('note').textContent=L('Illustratif et simplifié. Conçu pour se faire une intuition, pas pour réviser un examen.','Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.');
   $('fr').setAttribute('aria-pressed',!EN);$('en').setAttribute('aria-pressed',EN);
   document.documentElement.lang=EN?'en':'fr';
+  document.title=L('Comment fonctionne un détecteur HPGe','How an HPGe Detector Works');
   C.setAttribute('aria-label',L('Dessin animé d’un détecteur au germanium : réservoir d’azote liquide, cristal, échantillon et écran.','Animated drawing of a germanium detector: liquid nitrogen tank, crystal, sample and screen.'));
   if(reduce)draw();
 }
@@ -394,7 +395,7 @@ function fit(){const w=C.clientWidth||W,d=Math.min(window.devicePixelRatio||1,3)
 $('next').addEventListener('click',()=>go(i+1));
 $('back').addEventListener('click',()=>{if(i>0)go(i-1)});
 $('auto').addEventListener('click',()=>{auto=!auto;$('auto').setAttribute('aria-pressed',auto);words()});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft'&&i>0)go(i-1)});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft'&&i>0)go(i-1)});
 if(reduce)$('auto').hidden=true;
 new ResizeObserver(fit).observe(C);
 function start(d){EN=true;try{const v=localStorage.getItem('hpge-lang');if(v)EN=v==='en'}catch(e){}if(d&&typeof d.en==='boolean')EN=d.en;go(d&&Number.isInteger(d.i)&&d.i<S.length?d.i:0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());if(!reduce)requestAnimationFrame(loop)}

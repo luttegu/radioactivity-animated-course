@@ -460,7 +460,7 @@ A.detect = {
     const sx = 46, sy = 100;
     if (dt > 0) {
       s.tc += dt; s.next -= dt;
-      while (s.next <= 0) { s.next += -Math.log(1 - Math.random()) / 6; const a = (Math.random() - 0.5) * 1.24, hit = Math.abs(104 * Math.tan(a)) < 24; s.p.push({ a: a, d: 8, hit: hit, stop: hit ? (104 / Math.cos(a)) + 12 + Math.random() * 120 : 1e9, f: 1 }); }
+      while (s.next <= 0) { s.next += -Math.log(1 - Math.random()) / 6; const a = (Math.random() - 0.5) * 1.24, hit = Math.abs(104 * Math.tan(a)) < 24; const dIn = 104 / Math.cos(a), dWall = Math.abs(a) > 1e-4 ? 25 / Math.abs(Math.sin(a)) : 1e9, dMax = Math.min(276 / Math.cos(a), dWall); s.p.push({ a: a, d: 8, hit: hit, stop: hit ? dIn + 2 + Math.random() * Math.min(130, Math.max(0, dMax - dIn - 2)) : 1e9, f: 1 }); }
       for (const q of s.p) {
         q.d += dt * 170; const y = sy + Math.sin(q.a) * q.d;
         if (q.hit && q.d >= q.stop) { q.f = 0; s.N++; s.pl.push(s.tc); s.fl.push({ x: sx + Math.cos(q.a) * q.d, y: y, t: 0 }); }
@@ -985,7 +985,7 @@ A.valley = {
     line(52, 232, 388, 232, C.muted, 1); line(52, 232, 52, 44, C.muted, 1); txt(L.vMass, 6, 22, { size: 10, color: C.muted });
     for (let m = 0; m <= s.mx; m += 10) { line(49, Y(m), 52, Y(m), C.muted, 1); txt(String(m), 46, Y(m) + 3, { size: 8.5, fam: 'm', color: C.muted, align: 'right' }); }
     const z0 = s.zs[0];
-    (s.mode ? [1, -1] : [0]).forEach(pr => { g.beginPath(); for (let i = 0; i <= 80; i++) { const zf = z0 - 0.3 + i / 80 * (n - 0.4), y = Y(semfM(s.An, zf, pr) - s.m0); i ? g.lineTo(X(zf - z0), y) : g.moveTo(X(zf - z0), y); } g.save(); g.beginPath(); g.rect(52, 40, 336, 192); g.clip(); g.beginPath(); for (let i = 0; i <= 80; i++) { const zf = z0 - 0.3 + i / 80 * (n - 0.4), y = Y(semfM(s.An, zf, pr) - s.m0); i ? g.lineTo(X(zf - z0), y) : g.moveTo(X(zf - z0), y); } g.strokeStyle = C.muted; g.lineWidth = 1; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]); g.restore(); });
+    (s.mode ? [1, -1] : [0]).forEach(pr => { g.save(); g.beginPath(); g.rect(52, 40, 336, 192); g.clip(); g.beginPath(); for (let i = 0; i <= 80; i++) { const zf = z0 - 0.3 + i / 80 * (n - 0.4), y = Y(semfM(s.An, zf, pr) - s.m0); i ? g.lineTo(X(zf - z0), y) : g.moveTo(X(zf - z0), y); } g.strokeStyle = C.muted; g.lineWidth = 1; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]); g.restore(); });
     if (s.mode) { txt('↑ ' + L.vOO, 384, 54, { size: 9.5, color: C.muted, align: 'right' }); txt('↓ ' + L.vEE, 384, 68, { size: 9.5, color: C.muted, align: 'right' }); }
     for (let i = 0; i < n; i++) {
       const dn = i < n - 1 && s.m[i + 1] < s.m[i], up = i > 0 && s.m[i - 1] < s.m[i], st = !dn && !up;
@@ -996,7 +996,7 @@ A.valley = {
     const f = can ? ease((s.tl - 0.3) / 1) : 0, bx = X(s.pos) + (can ? (X(to) - X(s.pos)) * f : 0), by = Y(s.m[s.pos]) + (can ? (Y(s.m[to]) - Y(s.m[s.pos])) * f - Math.sin(Math.PI * f) * 14 : 0);
     circle(bx, by, 9 + Math.sin(t * 7), null, C.ink, 2);
     if (can) txt(dir > 0 ? 'β⁻' : L.bplus, (X(s.pos) + X(to)) / 2, Math.min(Y(s.m[s.pos]), Y(s.m[to])) - 14, { size: 11, w: 600, align: 'center', color: dir > 0 ? C.beta : C.betap });
-    const zc = s.zs[f > 0.5 ? to : s.pos], stable = !can && s.runs.every(r => true) && !((s.pos < n - 1 && s.m[s.pos + 1] < s.m[s.pos]) || (s.pos > 0 && s.m[s.pos - 1] < s.m[s.pos]));
+    const pi = f > 0.5 ? to : s.pos, zc = s.zs[pi], stable = !((pi < n - 1 && s.m[pi + 1] < s.m[pi]) || (pi > 0 && s.m[pi - 1] < s.m[pi]));
     const w = nucLabel(200, 62, s.An, zc, SYM[zc - 1], 20, C.ink, 'center'); txt(stable ? L.stable : L.radio, 200, 80, { size: 10, align: 'center', color: stable ? C.good : C.beta });
   }
 };
@@ -1266,7 +1266,7 @@ A.lsc = {
   draw(s, t, dt) {
     const LX = e => Math.log10(e / 0.5) / Math.log10(600);
     if (dt > 0) {
-      s.acc += dt * 160; while (s.acc >= 1) { s.acc--; const b = Math.floor(LX(Math.max(0.51, this.sample(s))) * 64); if (b >= 0 && b < 64) s.h[b]++; }
+      s.acc += dt * 160; while (s.acc >= 1) { s.acc--; const b = Math.floor(LX(this.sample(s)) * 64); if (b >= 0 && b < 64) s.h[b]++; }
       s.next -= dt; if (s.next <= 0) { s.next = 1.25; const real = Math.random() < 0.75; s.ev = { t: 0, real: real, side: Math.random() < 0.5 ? -1 : 1, x: 184 + Math.random() * 32, y: 90 + Math.random() * 38, done: false }; }
       if (s.ev) { s.ev.t += dt; if (!s.ev.done && s.ev.t > 0.62) { s.ev.done = true; if (s.ev.real) s.N++; } }
     }
@@ -1450,7 +1450,7 @@ A.effic = {
     if (s.auto) { s.tl += dt; s.d = Math.round((1 + 5.5 * (1 - Math.cos(s.tl * 0.22))) * 2) / 2; const el = $('efD'); if (el && dt > 0) el.value = s.d; }
     const d = s.d, sx = 56, sy = 108, k = 16, fx = sx + d * k, G = 0.5 * (1 - d / Math.sqrt(d * d + 9)), cone = Math.atan(3 / d);
     if (dt > 0) {
-      s.acc += dt * 45; while (s.acc >= 1) { s.acc--; const hit = Math.random() < G; let a; if (hit) a = (Math.random() * 2 - 1) * cone * 0.97; else { do { a = Math.random() * TAU - Math.PI; } while (Math.abs(a) < cone); } const det = hit && Math.random() < 0.45; s.p.push({ a: a, r: 6, hit: hit, det: det, stop: det ? d * k / Math.cos(a) + 4 + Math.random() * 30 : 1e9, f: 1 }); s.out.push(det ? 2 : hit ? 1 : 0); if (s.out.length > 400) s.out.shift(); }
+      s.acc += dt * 45; while (s.acc >= 1) { s.acc--; const hit = Math.random() < G; let a; if (hit) a = (Math.random() * 2 - 1) * cone * 0.97; else { do { a = Math.random() * TAU - Math.PI; } while (Math.abs(a) < cone); } const det = hit && Math.random() < 0.45; const rIn = d * k / Math.cos(a), rWall = Math.abs(a) > 1e-4 ? 46.8 / Math.abs(Math.sin(a)) : 1e9, rMax = Math.min((d * k + 36) / Math.cos(a), rWall); s.p.push({ a: a, r: 6, hit: hit, det: det, stop: det ? rIn + Math.random() * Math.max(2, Math.min(34, rMax - rIn)) : 1e9, f: 1 }); s.out.push(det ? 2 : hit ? 1 : 0); if (s.out.length > 400) s.out.shift(); }
       for (const q of s.p) { if (q.r < q.stop) q.r += dt * 230; else q.f -= dt * 5; } s.p = s.p.filter(q => q.f > 0 && q.r < 420);
     }
     g.save(); g.beginPath(); g.rect(0, 0, 400, 186); g.clip();
@@ -1757,11 +1757,16 @@ function rich(s) {
           .replace(/\{(\d+m?)([A-Z][a-z]?)\}/g, (m, a, x) => '<span class="nuc"><sup>' + a + '</sup>' + x + '</span>');
 }
 function btn(id, label, pressed, fn) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = label; if (pressed != null) b.setAttribute('aria-pressed', String(pressed)); b.addEventListener('click', fn); return b; }
+function prestep() {
+  if (!cur || !reduce || !paused) return;
+  prepare();
+  for (let k = 0; k < 110; k++) { tt += 1 / 30; g.clearRect(0, 0, VW, VH); cur.draw(st, tt, 1 / 30); }
+}
 function buildControls() {
-  const box = $('controls'), id = D.order[idx]; box.textContent = '';
+  const box = $('controls'), id = D.order[idx], focusId = box.contains(document.activeElement) ? document.activeElement.id : null; box.textContent = '';
   box.appendChild(btn('pp', paused ? U.play : U.pause, null, () => { paused = !paused; buildControls(); }));
-  if (id === 'beta') ['m', 'p'].forEach(mo => box.appendChild(btn('beta-' + mo, mo === 'm' ? 'β⁻' : 'β⁺', st.mode === mo, () => { st.mode = mo; A.beta.reset(st); buildControls(); })));
-  if (id === 'law') box.appendChild(btn('law-restart', U.restart, null, () => A.law.reset(st)));
+  if (id === 'beta') ['m', 'p'].forEach(mo => box.appendChild(btn('beta-' + mo, mo === 'm' ? 'β⁻' : 'β⁺', st.mode === mo, () => { st.mode = mo; A.beta.reset(st); prestep(); buildControls(); })));
+  if (id === 'law') box.appendChild(btn('law-restart', U.restart, null, () => { A.law.reset(st); prestep(); }));
   const sl = { gasregions: ['grV', U.volt, 0, 1500, 10, 'V'], junction: ['jV', U.jvolt, 0, 4000, 50, 'V'], effic: ['efD', U.dist, 1, 12, 0.5, 'd'], deadtime: ['dtN', U.rate, 2, 5, 0.05, 'lg'],
     scale: ['scM', U.mass, -30, -0.4, 0.2, 'lm'], music: ['muD', U.dur, -3, -1.6, 0.05, 'lg'], entangle: ['enT', U.angle, 0, 90, 7.5, 'th'] }[id];
   if (sl) {
@@ -1771,24 +1776,25 @@ function buildControls() {
   }
   if (id === 'wavefn') { box.appendChild(btn('wf-m1', U.measure, null, () => { st.user = true; A.wavefn.measure(st, 1); })); box.appendChild(btn('wf-m100', U.measure100, null, () => { st.user = true; A.wavefn.measure(st, 100); })); }
   if (id === 'music') box.appendChild(btn('mu-listen', '♪ ' + U.listen, null, () => beep(Math.pow(10, st.lg))));
-  if (id === 'halflife') box.appendChild(btn('hl-restart', U.restart, null, () => A.halflife.reset(st)));
+  if (id === 'halflife') box.appendChild(btn('hl-restart', U.restart, null, () => { A.halflife.reset(st); prestep(); }));
   if (id === 'forces') {
     const lab = document.createElement('label'), inp = document.createElement('input'); lab.htmlFor = 'forcesA'; lab.textContent = U.sizeA;
     inp.type = 'range'; inp.id = 'forcesA'; inp.min = 4; inp.max = 250; inp.step = 1; inp.value = st.A || 4;
     inp.addEventListener('input', () => { st.auto = false; st.A = +inp.value; }); lab.appendChild(inp); box.appendChild(lab);
   }
-  if (id === 'quantum') [0, 1].forEach(mo => box.appendChild(btn('q-' + mo, mo ? U.thick : U.thin, st.mode === mo, () => { st.mode = mo; A.quantum.reset(st); buildControls(); })));
+  if (id === 'quantum') [0, 1].forEach(mo => box.appendChild(btn('q-' + mo, mo ? U.thick : U.thin, st.mode === mo, () => { st.mode = mo; A.quantum.reset(st); prestep(); buildControls(); })));
   const modes = { equil: [[0, U.shortD], [1, U.longD]], waves: [[2, U.two], [1, U.one]], fission: [[0, U.few], [1, U.many]], strange: [[0, U.noLook], [1, U.look]],
     pauli: [[0, U.tooN], [1, U.tooP], [2, U.heavy]], valley: [[0, U.oddA], [1, U.evenA]], detectors: [[0, U.mGas], [1, U.mScin], [2, U.mSemi]],
     ident: [[0, U.dNaI], [1, U.dGe]], aspec: [[0, U.vac], [1, U.air]], hpge: [[0, U.cold], [1, U.warm]], lsc: [[0, U.h3], [1, U.c14]], background: [[0, U.noShield], [1, U.shield]], ball: [[0, U.wall], [1, U.garage], [2, U.stairs]],
     wave: [[0, U.m1], [1, U.m2], [2, U.m3]], wavefn: [[1, 'n = 1'], [2, 'n = 2'], [3, 'n = 3']] }[id];
-  if (modes) modes.forEach(q => box.appendChild(btn(id + '-' + q[0], q[1], st.mode === q[0], () => { st.mode = q[0]; A[id].reset(st); buildControls(); })));
-  if (id === 'detect') box.appendChild(btn('det-reset', U.reset, null, () => A.detect.init(st)));
+  if (modes) modes.forEach(q => box.appendChild(btn(id + '-' + q[0], q[1], st.mode === q[0], () => { st.mode = q[0]; A[id].reset(st); prestep(); buildControls(); })));
+  if (id === 'detect') box.appendChild(btn('det-reset', U.reset, null, () => { A.detect.init(st); prestep(); }));
   if (id === 'around') {
     const lab = document.createElement('label'), inp = document.createElement('input'); lab.htmlFor = 'age'; lab.textContent = U.age;
     inp.type = 'range'; inp.id = 'age'; inp.min = 0; inp.max = 50000; inp.step = 100; inp.value = st.age || 0;
     inp.addEventListener('input', () => { st.auto = false; st.age = +inp.value; }); lab.appendChild(inp); box.appendChild(lab);
   }
+  if (focusId) { const el = $(focusId); if (el) el.focus(); }
 }
 function renderQuiz() {
   const box = $('quiz'), qs = D[lang].ch.quiz.q; box.textContent = ''; box.className = 'quiz';
@@ -1808,6 +1814,9 @@ function renderQuiz() {
 function renderText() {
   const id = D.order[idx], ch = D[lang].ch[id], n = D.order.length, quiz = id === 'quiz';
   document.documentElement.lang = lang;
+  document.title = lang === 'fr' ? 'La radioactivité — Cours animé' : lang === 'da' ? 'Radioaktivitet — Animeret kursus' : 'Radioactivity animated course';
+  const hpgeLink = document.querySelector('.hpge-link');
+  if (hpgeLink) hpgeLink.title = lang === 'fr' ? 'Comment fonctionne un détecteur HPGe' : lang === 'da' ? 'Sådan fungerer en HPGe-detektor' : 'How an HPGe detector works';
   $('brand').textContent = U.brand; $('sub').textContent = U.sub;
   const nEl = $('note'); if (nEl) nEl.textContent = lang === 'fr' ? 'Illustratif et simplifié. Conçu pour se faire une intuition, pas pour réviser un examen.' : lang === 'da' ? 'Illustrativt og forenklet. Lavet for at give en intuitiv fornemmelse, ikke til eksamenslæsning.' : 'Illustrative and simplified. Built to get an intuitive feel, not to study for an exam.';
   const part = D.parts ? D.parts.findIndex(p => p.indexOf(id) >= 0) : -1;
@@ -1845,7 +1854,7 @@ function renderText() {
 function setLang(l) { if (!D[l]) return; lang = l; L = D[l].cv; U = D[l].ui; try { localStorage.setItem('radio-lang', l); } catch (e) {} renderText(); }
 function go(i, keepScroll) {
   idx = clamp(i, 0, D.order.length - 1); const id = D.order[idx]; cur = A[id] || null; const mw = $('morew'); if (mw) mw.open = false; st = {}; tt = 0; paused = false;
-  if (cur) { cur.init(st); if (reduce) { paused = true; prepare(); for (let k = 0; k < 110; k++) { tt += 1 / 30; g.clearRect(0, 0, VW, VH); cur.draw(st, tt, 1 / 30); } } }
+  if (cur) { cur.init(st); if (reduce) { paused = true; prestep(); } }
   renderText();
   if (location.hash.slice(1) !== id) { try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; } }
   if (!keepScroll) window.scrollTo(0, 0);
@@ -1872,7 +1881,7 @@ function start(saved) {
   $('toc').addEventListener('change', e => { const j = D.order.indexOf(e.target.value); if (j >= 0) go(j); });
   $('prev').addEventListener('click', () => go(idx - 1));
   $('next').addEventListener('click', () => go(idx === D.order.length - 1 ? 0 : idx + 1));
-  addEventListener('keydown', e => { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
+  addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' && idx < D.order.length - 1) go(idx + 1); if (e.key === 'ArrowLeft' && idx > 0) go(idx - 1); });
   addEventListener('hashchange', () => { const j = D.order.indexOf(location.hash.slice(1)); if (j >= 0 && j !== idx) go(j); });
   addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);

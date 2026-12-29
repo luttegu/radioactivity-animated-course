@@ -135,7 +135,7 @@
         weak: {
           title: `La désintégration bêta vue de l'intérieur`,
           lead: `Protons et neutrons sont faits de trois quarks. Dans la désintégration β⁻, un quark change de nature. La force responsable est l'interaction faible.`,
-          cap: `Un neutron (quarks u d d) devient un proton (u u d). Distances et durées ne sont pas à l'échelle : le W n'existe qu'environ 10⁻²⁵ s.`,
+          cap: `Un neutron (quarks u d d) devient un proton (u u d). Distances et durées ne sont pas à l'échelle : le W n'existe que moins de 10⁻²⁶ s.`,
           points: [
             `Un neutron, c'est u d d ; un proton, u u d. Un quark u porte la charge +⅔, un quark d la charge −⅓.`,
             `Un quark d se change en quark u en émettant un <b>boson W⁻</b>, le messager de l'interaction faible.`,
@@ -289,7 +289,7 @@
         weak: {
           title: `Beta decay seen from inside`,
           lead: `Protons and neutrons are made of three quarks. In β⁻ decay, one quark changes type. The force responsible is the weak interaction.`,
-          cap: `A neutron (quarks u d d) becomes a proton (u u d). Distances and durations are not to scale: the W only exists for about 10⁻²⁵ s.`,
+          cap: `A neutron (quarks u d d) becomes a proton (u u d). Distances and durations are not to scale: the W only exists for less than 10⁻²⁶ s.`,
           points: [
             `A neutron is u d d; a proton is u u d. A u quark has charge +⅔, a d quark has charge −⅓.`,
             `A d quark turns into a u quark by emitting a <b>W⁻ boson</b>, the messenger of the weak interaction.`,
@@ -443,7 +443,7 @@
         weak: {
           title: `Betahenfald set indefra`,
           lead: `Protoner og neutroner består af tre kvarker. Ved β⁻-henfald skifter én kvark type. Kraften bag er den svage vekselvirkning.`,
-          cap: `En neutron (kvarkerne u d d) bliver til en proton (u u d). Afstande og tider er ikke i rigtigt målestoksforhold: W-bosonen findes kun i cirka 10⁻²⁵ s.`,
+          cap: `En neutron (kvarkerne u d d) bliver til en proton (u u d). Afstande og tider er ikke i rigtigt målestoksforhold: W-bosonen findes kun i under 10⁻²⁶ s.`,
           points: [
             `En neutron er u d d; en proton er u u d. En u-kvark har ladningen +⅔, en d-kvark ladningen −⅓.`,
             `En d-kvark bliver til en u-kvark ved at udsende en <b>W⁻-boson</b>, den svage vekselvirknings budbringer.`,
@@ -745,7 +745,7 @@
             `Chaque pic est un noyau : uranium 238 à 4,20 MeV, uranium 234 à 4,77 MeV, polonium 210 à 5,30 MeV. Les deux pics de l'uranium ont la même surface : l'uranium 234 descend de l'uranium 238 et il est à l'équilibre avec lui.`,
             `La méthode est très sensible, jusqu'au millième de becquerel, car le détecteur ne compte presque rien en l'absence de source. On l'utilise pour le plutonium, l'américium, l'uranium, le thorium, le polonium.`
           ],
-          fact: `Le plutonium 239 et le plutonium 240 émettent des α distantes de seulement 12 keV (5,157 et 5,168 MeV). La spectrométrie α ne peut pas les séparer : on donne leur somme, ou on les sépare avec un spectromètre de masse, qui trie les atomes selon leur masse.`
+          fact: `Le plutonium 239 et le plutonium 240 émettent des α distantes de seulement 12 keV (5,1566 et 5,1682 MeV). La spectrométrie α ne peut pas les séparer : on donne leur somme, ou on les sépare avec un spectromètre de masse, qui trie les atomes selon leur masse.`
         },
         lsc: {
           title: `La scintillation liquide`,
@@ -947,7 +947,7 @@
             `Each peak is one nucleus: uranium-238 at 4.20 MeV, uranium-234 at 4.77 MeV, polonium-210 at 5.30 MeV. The two uranium peaks have the same area: uranium-234 descends from uranium-238 and is in equilibrium with it.`,
             `The method is very sensitive, down to a thousandth of a becquerel, because the detector counts almost nothing when there is no source. It is used for plutonium, americium, uranium, thorium and polonium.`
           ],
-          fact: `Plutonium-239 and plutonium-240 emit α particles only 12 keV apart (5.157 and 5.168 MeV). α spectrometry cannot separate them: their sum is reported, or they are separated with a mass spectrometer, which sorts atoms by mass.`
+          fact: `Plutonium-239 and plutonium-240 emit α particles only 12 keV apart (5.1566 and 5.1682 MeV). α spectrometry cannot separate them: their sum is reported, or they are separated with a mass spectrometer, which sorts atoms by mass.`
         },
         lsc: {
           title: `Liquid scintillation counting`,
@@ -1149,7 +1149,7 @@
             `Hver top er én kerne: uran-238 ved 4,20 MeV, uran-234 ved 4,77 MeV, polonium-210 ved 5,30 MeV. De to urantoppe har samme areal: uran-234 nedstammer fra uran-238 og er i ligevægt med den.`,
             `Metoden er meget følsom, ned til en tusindedel becquerel, fordi detektoren næsten intet tæller, når der ikke er nogen kilde. Den bruges til plutonium, americium, uran, thorium og polonium.`
           ],
-          fact: `Plutonium-239 og plutonium-240 udsender α-partikler med kun 12 keV's forskel (5,157 og 5,168 MeV). α-spektrometri kan ikke adskille dem: man angiver summen, eller man adskiller dem med et massespektrometer, som sorterer atomer efter masse.`
+          fact: `Plutonium-239 og plutonium-240 udsender α-partikler med kun 12 keV's forskel (5,1566 og 5,1682 MeV). α-spektrometri kan ikke adskille dem: man angiver summen, eller man adskiller dem med et massespektrometer, som sorterer atomer efter masse.`
         },
         lsc: {
           title: `Væskescintillationstælling`,
@@ -1540,12 +1540,12 @@
           cap: `Random arrivals of particles on a detector with a dead time of 100 microseconds, typical of a Geiger counter. Dark lines: counted. Red lines: lost.`,
           points: [
             `Arrivals are random: even at a moderate average rate, two particles sometimes arrive very close together.`,
-            `For a non-paralyzable dead time τ and a measured rate m, the true rate is n = m / (1 − m·τ). The instrument applies this correction.`,
+            `For a non-paralysable dead time τ and a measured rate m, the true rate is n = m / (1 − m·τ). The instrument applies this correction.`,
             `Typical dead times: about 100 microseconds for a Geiger tube, a few microseconds for a proportional counter or a spectrometer.`,
             `In spectrometry, two pulses that overlap add up and land in the wrong place in the spectrum: this is <b>pile-up</b>.`,
             `The practical rule: move a strong source away or dilute it, rather than trust a large correction.`
           ],
-          fact: `In a very intense field a Geiger tube behaves as a paralyzable detector: each new arrival extends the dead time, so it can saturate and read almost nothing. Modern instruments detect this and show an overload alarm.`
+          fact: `In a very intense field a Geiger tube behaves as a paralysable detector: each new arrival extends the dead time, so it can saturate and read almost nothing. Modern instruments detect this and show an overload alarm.`
         }
       },
       quizLead: `Twenty questions. Take your time.`,
